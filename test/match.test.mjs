@@ -108,3 +108,54 @@ test("owner search matches owners, and owners through their outlets", () => {
   assert.equal(Object.keys(search("  ")).length, data.owners.length);
   assert.deepEqual(search("zzqx nothing"), {});
 });
+
+test("coverage: the headline comes from the page title, without the site and section", async () => {
+  const { headlineFrom } = await import("../src/lib/coverage.js");
+  const article = "https://www.example.com.au/news/story-123";
+  assert.equal(headlineFrom("Albanese announces housing plan for first home buyers | The Sydney Morning Herald", article),
+    "Albanese announces housing plan for first home buyers");
+  assert.equal(headlineFrom("Floods cut off towns across northern NSW - ABC News", article), "Floods cut off towns across northern NSW");
+  assert.equal(headlineFrom("RBA holds the cash rate steady again | Australia news | The Guardian", article), "RBA holds the cash rate steady again");
+  assert.equal(headlineFrom("Man charged after Bondi crash | news.com.au — Australia’s leading news site", article), "Man charged after Bondi crash");
+  // Labels in front of the headline go; hyphenated words stay whole.
+  assert.equal(headlineFrom("Live: Albury-Wodonga bushfire threat eases overnight | The Border Mail", article),
+    "Albury-Wodonga bushfire threat eases overnight");
+  // Home and section pages aren't articles.
+  assert.equal(headlineFrom("The Sydney Morning Herald | Latest news from Sydney and around the world", "https://www.smh.com.au/"), null);
+  assert.equal(headlineFrom("Politics | The Sydney Morning Herald", "https://www.smh.com.au/politics", ["The Sydney Morning Herald", "Nine Entertainment"]), null);
+  assert.equal(headlineFrom("", article), null);
+  assert.equal(headlineFrom(null, article), null);
+});
+
+test("coverage: search links", async () => {
+  const { searchQuery, googleNewsUrl, ownerSearchUrl, ownerSearches } = await import("../src/lib/coverage.js");
+  assert.equal(searchQuery(`PM says "no deal" on 'tax' changes`), "PM says no deal on tax changes");
+  assert.equal(searchQuery("one two three four five six seven eight nine ten eleven twelve thirteen fourteen").split(" ").length, 12);
+  assert.equal(googleNewsUrl("rates & rents"), "https://news.google.com/search?q=rates%20%26%20rents&hl=en-AU&gl=AU&ceid=AU%3Aen");
+  assert.equal(new URL(ownerSearchUrl("rba rates", ["smh.com.au", "theage.com.au"])).searchParams.get("q"),
+    "rba rates (site:smh.com.au OR site:theage.com.au)");
+
+  // Every other owner gets a search; the current owner doesn't.
+  const searches = ownerSearches(data, "nine", "rba rates");
+  assert.ok(!searches.some((s) => s.owner.key === "nine"));
+  assert.equal(searches.length, data.owners.length - 1);
+});
+
+test("coverage: every owner's search sites are its own, at most six", () => {
+  for (const o of data.owners) {
+    const sites = new Set(outletsOf(data, o.key).flatMap((x) => x.match.map((m) => m.split("/")[0])));
+    assert.ok(o.searchSites.length > 0 && o.searchSites.length <= 6, o.key);
+    for (const s of o.searchSites) assert.ok(sites.has(s), `${o.key}: ${s}`);
+  }
+});
+
+test("Star News Group and Times News Group papers", () => {
+  assert.equal(who("https://www.borderwatch.com.au/news/story-x/"), "The Border Watch / Star News Group");
+  assert.equal(who("https://www.starweekly.com.au/news/story-x/"), "Star Weekly / Star News Group");
+  // Times News Group's papers share one site, each under its own section.
+  assert.equal(who("https://timesnewsgroup.com.au/geelongtimes/news/gfnl-grand-finals-return-to-saturday-in-2027-fixture-revealed/"),
+    "Geelong Times / Times News Group");
+  assert.equal(who("https://timesnewsgroup.com.au/bendigotimes/sport/story/"), "Bendigo Times / Times News Group");
+  // Its home page is a region picker, not a paper.
+  assert.equal(findOutlet(data, "https://timesnewsgroup.com.au/"), null);
+});
