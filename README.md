@@ -79,6 +79,40 @@ requests of its own. Home and section pages don't get the searches.
 Owners with six sites or fewer search all of them. Owners with more need their main sites listed under
 `searchSites` in `extra-outlets.json`; the build fails otherwise, and checks each listed site belongs to that owner.
 
+## Continuous integration
+
+Two GitHub Actions workflows in `.github/workflows`:
+
+- **CI** (`ci.yml`), on every push and pull request: rebuilds the data from the app's current `sources.json` and
+  runs the tests. Without the token below it only tests the committed data.
+- **Sync sources from the app** (`sync-sources.yml`): rebuilds the data from the app and, if anything changed,
+  opens or updates a pull request on the `sync-sources` branch. It runs when the app's `sources.json` changes on
+  `main` (the app's `notify-extension.yml` workflow sends it a `sources-updated` event), daily at 7am Sydney time
+  as a backstop, and on demand from the Actions tab. If the app has a source the extension can't recognise, the
+  build fails, so the run fails and GitHub emails you. Fix it in `extra-outlets.json` or the app.
+
+The build keeps the data's `generated` date when nothing changed, so a rebuild with no changes leaves the files
+untouched and no pull request is opened.
+
+### Setup (once)
+
+Both repos are private, so the workflows need a token:
+
+1. Create a **fine-grained personal access token** (GitHub → Settings → Developer settings → Fine-grained tokens)
+   with access to **only** `news-accumulator` and `news-accumulator-browser-extension`, and the repository
+   permission **Contents: Read and write** (reading the app's sources, and sending the extension the
+   `sources-updated` event).
+2. Add it as a secret named `NEWS_ACCUMULATOR_TOKEN` in this repo, and as `EXTENSION_DISPATCH_TOKEN` in the
+   `news-accumulator` repo (each repo → Settings → Secrets and variables → Actions → New repository secret).
+3. This repo's Settings → Actions → General → **Allow GitHub Actions to create and approve pull requests** must be
+   on, so the sync can open its pull request.
+
+Fine-grained tokens expire (a year at most); when one does, the sync fails with an authentication error. Make a new
+token and update both secrets.
+
+Pull requests opened by the sync don't start CI themselves (GitHub doesn't let Actions' own token trigger more
+workflows); the sync run has already built and tested the change.
+
 ## Publishing
 
 1. Register a [Chrome Web Store developer account](https://chrome.google.com/webstore/devconsole) (one-off US$5 fee).

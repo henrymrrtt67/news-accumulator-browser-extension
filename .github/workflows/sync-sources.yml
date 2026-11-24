@@ -1,0 +1,91 @@
+# Keeps the extension's outlet data in step with the News Accumulator app.
+#
+# Rebuilds src/data/outlets.json and src/manifest.json from the app's sources.json, runs the tests, and if the data
+# changed, opens (or updates) a pull request on the "sync-sources" branch. If the app has a source the extension
+# can't recognise, the build fails and so does this run, and GitHub emails you.
+#
+# Runs when the app's sources.json changes (the app's notify-extension workflow sends a "sources-updated" event),
+# daily as a backstop, and on demand from the Actions tab.
+name: Sync sources from the app
+
+on:
+  repository_dispatch:
+    types: [sources-updated]
+  schedule:
+    - cron: "0 20 * * *" # 7am in Sydney during daylight saving
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-sources
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the token is set
+        env:
+          TOKEN: ${{ secrets.NEWS_ACCUMULATOR_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Add a NEWS_ACCUMULATOR_TOKEN secret that can read henrymrrtt67/news-accumulator (see README, 'Continuous integration')."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v5
+        with:
+          path: extension
+
+      - name: Check out the app's sources.json
+        uses: actions/checkout@v5
+        with:
+          repository: henrymrrtt67/news-accumulator
+          token: ${{ secrets.NEWS_ACCUMULATOR_TOKEN }}
+          path: news-accumulator
+          sparse-checkout: src/NewsAccumulator.Web/sources.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build from the app's sources and test
+        working-directory: extension
+        run: npm test 2>&1 | tee "$RUNNER_TEMP/build.log"; exit "${PIPESTATUS[0]}"
+
+      - name: Open or update the pull request
+        working-directory: extension
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- src)" ]; then
+            echo "The extension's data already matches the app. Nothing to do."
+            exit 0
+          fi
+
+          app_commit=$(git -C ../news-accumulator rev-parse --short HEAD)
+          summary=$(grep -A1 '^Built ' "$RUNNER_TEMP/build.log" || true)
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B sync-sources
+          git add src
+          git commit -m "Sync outlet data with the app's sources.json (app $app_commit)"
+          git push --force origin sync-sources
+
+          body=$(printf '%s\n\n```\n%s\n```\n\n%s' \
+            "Rebuilt from news-accumulator's \`sources.json\` at $app_commit. The build and tests passed in the sync run." \
+            "$summary" \
+            "Pull requests opened by Actions don't start the CI workflow themselves; the sync run above already built and tested this.")
+
+          if [ -n "$(gh pr list --head sync-sources --state open --json number -q '.[].number')" ]; then
+            gh pr edit sync-sources --body "$body"
+            echo "Updated the open pull request."
+          else
+            gh pr create --head sync-sources --base "${{ github.event.repository.default_branch }}" \
+              --title "Sync outlet data with the app" --body "$body"
+          fi

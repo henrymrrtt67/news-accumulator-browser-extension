@@ -149,8 +149,18 @@ if (errors.length) {
 
 outlets.sort((a, b) => a.name.localeCompare(b.name));
 mkdirSync(join(root, "src", "data"), { recursive: true });
-writeFileSync(join(root, "src", "data", "outlets.json"),
-  JSON.stringify({ generated: new Date().toISOString(), owners, outlets }, null, 2) + "\n");
+// "generated" is when the data last changed (the popup shows it), so a rebuild of the same data keeps the old date
+// and leaves the file untouched. That lets CI tell whether the app's sources changed anything.
+const dataPath = join(root, "src", "data", "outlets.json");
+let generated = new Date().toISOString();
+try {
+  const previous = readJson(dataPath);
+  if (JSON.stringify({ owners: previous.owners, outlets: previous.outlets }) === JSON.stringify({ owners, outlets }))
+    generated = previous.generated;
+} catch {
+  // No previous build: a fresh date.
+}
+writeFileSync(dataPath, JSON.stringify({ generated, owners, outlets }, null, 2) + "\n");
 
 // Manifest: host permissions are exactly the outlet domains, so the extension can only see tabs on those sites.
 const hosts = [...new Set(outlets.flatMap((o) => o.match.map((rule) => rule.split("/")[0])))].sort();

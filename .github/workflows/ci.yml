@@ -1,0 +1,51 @@
+# Builds and tests the extension on every push and pull request.
+#
+# With the NEWS_ACCUMULATOR_TOKEN secret set, it rebuilds the data from the app's current sources.json first, so a
+# change to extra-outlets.json or the build is checked against what the app has now. Without it, it tests the
+# committed data only.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      HAS_APP_TOKEN: ${{ secrets.NEWS_ACCUMULATOR_TOKEN != '' }}
+    steps:
+      # The two repos side by side, as on a developer's machine, so the build finds ../news-accumulator.
+      - uses: actions/checkout@v5
+        with:
+          path: extension
+
+      - name: Check out the app's sources.json
+        if: env.HAS_APP_TOKEN == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: henrymrrtt67/news-accumulator
+          token: ${{ secrets.NEWS_ACCUMULATOR_TOKEN }}
+          path: news-accumulator
+          sparse-checkout: src/NewsAccumulator.Web/sources.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build from the app's sources and test
+        if: env.HAS_APP_TOKEN == 'true'
+        working-directory: extension
+        run: npm test
+
+      - name: Test the committed data
+        if: env.HAS_APP_TOKEN != 'true'
+        working-directory: extension
+        run: |
+          echo "::notice::NEWS_ACCUMULATOR_TOKEN isn't set, so this only tests the committed data (no rebuild from the app)."
+          node --test test/
