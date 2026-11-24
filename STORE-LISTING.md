@@ -33,10 +33,37 @@ See who owns the Australian news site you're reading, whether it's paywalled, an
 > It's free, with no ads or tracking. If you'd like to support the project, there's an optional Ko-fi link in the
 > extension: https://ko-fi.com/henrymerritt50088
 
-**Screenshots** (1280×800 or 640×400): take three in a browser with the extension installed:
-1. The popup on smh.com.au (Nine, with its six outlets).
-2. The popup on a regional paper, e.g. thewest.com.au/news/broome-advertiser (Seven's WA network).
-3. The popup's "Australian news owners" list on a non-news site.
+**Screenshots**: five, each with the popup open over a real page. The first is the one most people see.
+
+1. **Main shot:** an SMH or Age article. The blue **9** badge in the toolbar, "You're reading The Sydney Morning
+   Herald", the Nine card with its own description, and the top of "Find other coverage".
+2. **Find other coverage:** an ABC or Guardian article about a story most outlets cover (a rate decision, a federal
+   announcement), with the popup scrolled so the coverage section fills it: the headline in the search box, the
+   Google News link and the coloured owner buttons.
+3. **A regional paper:** the Broome Advertiser (thewest.com.au/news/broome-advertiser, Seven, 20 outlets) or a
+   Times News Group paper such as the Geelong Times. A local paper owned by a big group.
+4. **A paywalled News Corp site:** the Daily Telegraph or Herald Sun, with the **NC** badge, "Subscriber only" and
+   the list of News Corp mastheads.
+5. **Browse every owner:** the popup on a non-news site ("Australian news owners"), with "star" typed in the search
+   so it filters to Star News Group.
+
+Sizes:
+
+- **Chrome:** exactly 1280×800 (or 640×400), one to five, the first being the main one. Also a **440×280 small
+  promo tile**: the logo and "Who owns this?" on a plain background.
+- **Edge Add-ons:** 1280×800 is accepted; reuse the Chrome set.
+- **Firefox Add-ons:** any size; reuse the Chrome set.
+- On a high-resolution or scaled Windows display, captures come out larger (e.g. 2560×1600): resize to exactly
+  1280×800 before uploading, as Chrome rejects any other size.
+
+Keep them clean:
+
+- Use a fresh browser profile or a guest window: no bookmarks bar, other extensions, profile picture or signed-in
+  accounts.
+- Pin only this extension, so its badge stands out in the toolbar.
+- Choose neutral headlines: no crime, deaths or divisive politics. They date fast and can draw complaints.
+- Let the popup cover most of the article, so the focus is the extension, not the outlet's content and branding.
+- Optional: one shot in dark mode, which the popup supports.
 
 **Single purpose** (required): Shows who owns the Australian news website in the current tab.
 
