@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { findOutlet } from "../src/lib/match.js";
+import { writeFirefoxBuild } from "./firefox.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcesPath = resolve(process.argv[2] ?? process.env.NEWS_ACCUMULATOR_SOURCES
@@ -168,6 +169,10 @@ const manifest = readJson(join(root, "manifest.template.json"));
 manifest.host_permissions = hosts.map((h) => `*://*.${h}/*`);
 writeFileSync(join(root, "src", "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 
+// Firefox gets its own copy with its own manifest (see manifest.firefox.json).
+const firefoxDir = writeFirefoxBuild(root, manifest, readJson(join(root, "manifest.firefox.json")));
+
 const byOwner = owners.map((o) => `${o.name} ${outlets.filter((x) => x.owner === o.key).length}`).join(", ");
 console.log(`Built ${outlets.length} outlets on ${hosts.length} sites from ${sourcesPath}`);
 console.log(`  ${byOwner}`);
+console.log(`  Chrome/Edge: src/   Firefox: ${firefoxDir}`);

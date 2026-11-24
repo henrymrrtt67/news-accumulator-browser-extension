@@ -159,3 +159,21 @@ test("Star News Group and Times News Group papers", () => {
   // Its home page is a region picker, not a paper.
   assert.equal(findOutlet(data, "https://timesnewsgroup.com.au/"), null);
 });
+
+test("Chrome/Edge and Firefox each get a manifest with only their own keys", async () => {
+  const { firefoxManifest } = await import("../scripts/firefox.mjs");
+  const overlay = JSON.parse(readFileSync(new URL("../manifest.firefox.json", import.meta.url), "utf8"));
+
+  // Chrome and Edge: a service worker, and nothing Chrome warns about.
+  assert.deepEqual(manifest.background, { service_worker: "background.js", type: "module" });
+  assert.equal(manifest.browser_specific_settings, undefined);
+
+  // Firefox: a background script, a fixed add-on id, and no data collected. Everything else is Chrome's.
+  const firefox = firefoxManifest(manifest, overlay);
+  assert.deepEqual(firefox.background, { scripts: ["background.js"], type: "module" });
+  assert.match(firefox.browser_specific_settings.gecko.id, /^[a-z0-9-]+@[a-z0-9-]+$/);
+  assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions.required, ["none"]);
+  assert.equal(firefox._about, undefined);
+  assert.deepEqual(firefox.host_permissions, manifest.host_permissions);
+  assert.equal(firefox.version, manifest.version);
+});

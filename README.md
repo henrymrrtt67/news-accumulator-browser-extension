@@ -24,6 +24,21 @@ regional and rural papers, and Seven West's WA regional papers (see `extra-outle
 
 After changing anything, run `npm run build` again and click the reload icon on the extension's card.
 
+**Firefox** (128 or later):
+
+1. `npm run build`.
+2. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick
+   **`dist/firefox/manifest.json`** (not the one in `src`). It stays loaded until Firefox closes; after a rebuild,
+   click **Reload** on its card. **Inspect** opens its console.
+3. If no badge shows on news sites, Firefox hasn't granted the site access: open `about:addons`, click the
+   extension, go to **Permissions** and allow the sites.
+
+Each browser gets its own manifest, because each warns about the other's keys. `src/manifest.json` is for Chrome
+and Edge (the background runs as a service worker). The build also copies `src/` to `dist/firefox/` with
+`manifest.firefox.json`'s keys swapped in: the background runs as a script, the add-on has a fixed id, and it
+declares that it collects no data, which Mozilla requires of new add-ons. Edit the code in `src/` only; the
+Firefox copy is rewritten on every build.
+
 To preview the popup without installing, serve `src/` and open
 `popup.html?url=https://www.smh.com.au/` in a browser. To preview "Find other coverage", use an article address and
 add the page title, URL-encoded: `popup.html?url=https://www.smh.com.au/politics/story-123&title=Some%20headline%20here%20today`.
@@ -34,8 +49,10 @@ add the page title, URL-encoded: `popup.html?url=https://www.smh.com.au/politics
 |---|---|
 | `extra-outlets.json` | Outlets beyond the app's sources, badge text per owner, and matching rules. **Edit this to add outlets.** |
 | `manifest.template.json` | Extension manifest; `host_permissions` is filled in by the build |
+| `manifest.firefox.json` | Firefox's differences from the manifest (background script, add-on id, data declaration) |
+| `scripts/firefox.mjs` | Writes the Firefox copy of the extension to `dist/firefox/` (run by the build) |
 | `scripts/build.mjs` | Merges the app's `sources.json` with `extra-outlets.json`, checks it, writes `src/data/outlets.json` and `src/manifest.json` |
-| `scripts/package.ps1` | Zips `src/` into `dist/` for the store |
+| `scripts/package.ps1` | Zips `src/` (Chrome/Edge) and `dist/firefox/` (Firefox) into `dist/` for the stores |
 | `scripts/make-icons.ps1` | Renders `assets/bullpen-icon.svg` to the PNG icons in `src/icons` (needs Chrome or Edge) |
 | `src/background.js` | Sets the per-tab badge |
 | `src/popup.*` | The popup |
@@ -116,7 +133,7 @@ workflows); the sync run has already built and tested the change.
 ## Publishing
 
 1. Register a [Chrome Web Store developer account](https://chrome.google.com/webstore/devconsole) (one-off US$5 fee).
-2. `npm run package` builds, tests and writes `dist/who-owns-this-<version>.zip`. Bump `version` in
+2. `npm run package` builds, tests and writes `dist/who-owns-this-<version>.zip` (Chrome and Edge) and `dist/who-owns-this-firefox-<version>.zip` (Firefox Add-ons). Bump `version` in
    `manifest.template.json` for each upload.
 3. In the developer dashboard: **New item**, upload the zip, then fill in the listing using `STORE-LISTING.md`.
    - **Privacy practices:** the extension collects no user data. Use `PRIVACY.md` as the privacy policy (host it
@@ -173,7 +190,7 @@ that also shows "other coverage of this story" and free-to-read alternatives.
 
 ## Limitations
 
-- Chrome and Edge only (Manifest V3). Firefox would need small changes.
+- Chrome, Edge and Firefox 128+ (Manifest V3). Firefox Android and Safari aren't tested.
 - Ownership data is a snapshot from 23 November 2026. Mastheads change hands, so update `extra-outlets.json` and
   republish now and then.
 - News Corp's regional titles mostly live on the metro sites' domains now (e.g. Toowoomba under couriermail.com.au),

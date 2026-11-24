@@ -1,2 +1,5 @@
 node_modules/
 dist/
+# Chrome "Pack extension" output: the .pem is a private signing key
+*.pem
+*.crx
