@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { findOutlet } from "../src/lib/match.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcesPath = resolve(process.argv[2] ?? process.env.NEWS_ACCUMULATOR_SOURCES
@@ -60,6 +61,15 @@ for (const s of catalog.Sources) {
 const outlets = [...groups.values()].map(({ match, sources }) => {
   const first = sources[0];
   const name = sources.length > 1 ? first.Name.split(" — ")[0] : first.Name;
+  // An outlet's website (SiteUrl) and any extra feeds can be on another domain than its main feed; match those too.
+  match = [...match];
+  for (const s of sources) {
+    for (const url of [...(s.SiteUrl ? [s.SiteUrl] : []), ...(s.ExtraFeedUrls ?? [])]) {
+      const rule = siteOf(url);
+      const covered = match.some((m) => !m.includes("/") && (rule === m || rule.startsWith(m + "/") || rule.endsWith("." + m)));
+      if (!covered) match.push(rule);
+    }
+  }
   return {
     name,
     owner: first.Owner,
@@ -117,6 +127,18 @@ for (const owner of owners) {
     errors.push(`${owner.name} has ${sites.length} sites: list up to ${MAX_SEARCH_SITES} of them under searchSites in extra-outlets.json`);
   } else {
     owner.searchSites = sites;
+  }
+}
+
+// Every source in the app must be recognised: its feeds and website have to match an outlet with the same owner.
+// (Skipped sources are covered by their replacements, e.g. The West's regional papers.)
+const built = { outlets };
+for (const s of catalog.Sources) {
+  if (extra.skipSources.includes(s.Id)) continue;
+  for (const url of [s.FeedUrl, ...(s.ExtraFeedUrls ?? []), ...(s.SiteUrl ? [s.SiteUrl] : [])]) {
+    const o = findOutlet(built, url);
+    if (!o) errors.push(`app source ${s.Id}: ${url} isn't matched by any outlet`);
+    else if (o.owner !== s.Owner) errors.push(`app source ${s.Id}: ${url} matches ${o.name}, owned by ${o.owner}, not ${s.Owner}`);
   }
 }
 
