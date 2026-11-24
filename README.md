@@ -3,13 +3,15 @@
 A small Chrome/Edge extension that shows **who owns the Australian news site you're reading**. On a news site the
 toolbar icon shows the owner's badge in their colour (a blue **9** on smh.com.au, **NC** on dailytelegraph.com.au).
 Click it to see the outlet, its owner and the owner type, whether it's paywalled, the area it serves, the owner's
-description of itself, and **every other outlet that owner runs**.
+description of itself, and **every other outlet that owner runs**. On an article it also offers searches for
+**other coverage of the same story**: Google News across all Australian outlets, or one search per other owner,
+limited to that owner's main sites.
 
 It's the cheapest possible test of whether people want what [News Accumulator](../news-accumulator) does. There's
 no server and no tracking: it works entirely from data bundled into the extension. Demand is measured through the
 Chrome Web Store's own statistics (see [Measuring the market](#measuring-the-market)).
 
-Covers 114 outlets across 111 sites: everything in the app's `sources.json` plus News Corp's metro papers, ACM's
+Covers 204 outlets across 195 sites: everything in the app's `sources.json` plus News Corp's metro papers, ACM's
 regional and rural papers, and Seven West's WA regional papers (see `extra-outlets.json`).
 
 ## Try it locally (2 minutes)
@@ -23,7 +25,8 @@ regional and rural papers, and Seven West's WA regional papers (see `extra-outle
 After changing anything, run `npm run build` again and click the reload icon on the extension's card.
 
 To preview the popup without installing, serve `src/` and open
-`popup.html?url=https://www.smh.com.au/` in a browser.
+`popup.html?url=https://www.smh.com.au/` in a browser. To preview "Find other coverage", use an article address and
+add the page title, URL-encoded: `popup.html?url=https://www.smh.com.au/politics/story-123&title=Some%20headline%20here%20today`.
 
 ## Project layout
 
@@ -37,6 +40,7 @@ To preview the popup without installing, serve `src/` and open
 | `src/background.js` | Sets the per-tab badge |
 | `src/popup.*` | The popup |
 | `src/lib/match.js` | URL → outlet matching, shared by all of the above and the tests |
+| `src/lib/coverage.js` | "Find other coverage": page title → headline, and the search links |
 | `test/` | `npm test` |
 
 The build reads the app's `../news-accumulator/src/NewsAccumulator.Web/sources.json` by default, so owners,
@@ -63,6 +67,17 @@ Add an entry to `extra-outlets.json`:
   `/news/broome-advertiser/rss` is the Broome Advertiser, while the main `/rss` feed is The West Australian.
 
 The build fails if an owner is unknown or two outlets claim the same domain.
+
+### Other coverage searches
+
+On an article, the popup takes the headline from the page title (the first part with four or more words that isn't
+the outlet's or owner's name, so "Story | Australia news | The Guardian" gives "Story") and offers search links: one
+to Google News, and one per other owner using Google's News tab with `site:` filters. The reader can edit the search
+text. They're only links: nothing is fetched until the reader clicks one, so the extension still makes no network
+requests of its own. Home and section pages don't get the searches.
+
+Owners with six sites or fewer search all of them. Owners with more need their main sites listed under
+`searchSites` in `extra-outlets.json`; the build fails otherwise, and checks each listed site belongs to that owner.
 
 ## Publishing
 

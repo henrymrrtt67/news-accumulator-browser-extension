@@ -18,7 +18,10 @@ See who owns the Australian news site you're reading, whether it's paywalled, an
 >   not-for-profit), and how it describes itself in its own words
 > • See every other outlet the same company owns, from metro papers to country mastheads
 > • Know before you click whether a site is subscriber-only
-> • Covers 114 outlets across 111 sites, including ACM's regional papers and Seven West's WA regional papers
+> • Reading an article? Search for other coverage of the same story, across all Australian news or one owner's
+>   sites at a time, to see who else is reporting it
+> • Covers 204 outlets across 195 sites, including the regional and local papers of ACM, Star News Group, Times News
+>   Group and Seven West, and dozens of independents
 >
 > Private by design: no account, no tracking, and nothing you browse ever leaves your computer. The extension only
 > runs on the news sites it knows about.
@@ -39,8 +42,9 @@ See who owns the Australian news site you're reading, whether it's paywalled, an
 
 **Permission justification** (required for host permissions):
 The extension needs access to the listed Australian news websites only, so it can read the address of the current
-tab on those sites and show which company owns that outlet. It does not read page content, does not run on any
-other site, and sends no data anywhere.
+tab on those sites and show which company owns that outlet, and read the tab's title to offer searches for other
+coverage of the article. It does not read page content, does not run on any other site, and sends no data
+anywhere: a search only runs if the user clicks its link.
 
 **Data usage** (privacy practices tab): tick "This item does not collect user data". Privacy policy URL: a public
 copy of `PRIVACY.md`.
