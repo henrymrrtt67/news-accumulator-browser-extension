@@ -52,7 +52,7 @@ add the page title, URL-encoded: `popup.html?url=https://www.smh.com.au/politics
 | `manifest.firefox.json` | Firefox's differences from the manifest (background script, add-on id, data declaration) |
 | `scripts/firefox.mjs` | Writes the Firefox copy of the extension to `dist/firefox/` (run by the build) |
 | `scripts/build.mjs` | Merges the app's `sources.json` with `extra-outlets.json`, checks it, writes `src/data/outlets.json` and `src/manifest.json` |
-| `scripts/package.ps1` | Zips `src/` (Chrome/Edge) and `dist/firefox/` (Firefox) into `dist/` for the stores |
+| `scripts/package.mjs` | Zips `src/` (Chrome/Edge) and `dist/firefox/` (Firefox) into `dist/` for the stores; refuses while a TODO is left |
 | `scripts/make-icons.ps1` | Renders `assets/bullpen-icon.svg` to the PNG icons in `src/icons` (needs Chrome or Edge) |
 | `src/background.js` | Sets the per-tab badge |
 | `src/popup.*` | The popup |
@@ -136,8 +136,10 @@ workflows); the sync run has already built and tested the change.
 2. `npm run package` builds, tests and writes `dist/who-owns-this-<version>.zip` (Chrome and Edge) and `dist/who-owns-this-firefox-<version>.zip` (Firefox Add-ons). Bump `version` in
    `manifest.template.json` for each upload.
 3. In the developer dashboard: **New item**, upload the zip, then fill in the listing using `STORE-LISTING.md`.
-   - **Privacy practices:** the extension collects no user data. Use `PRIVACY.md` as the privacy policy (host it
-     anywhere public, e.g. a GitHub Pages page or gist).
+   - **Privacy practices:** the extension collects no user data. The privacy policy is `PRIVACY.md`, published as a
+     public gist: https://gist.github.com/henrymrrtt67/4f76c57f1ce6a117226d3fa62efb9f59. When you change
+     `PRIVACY.md`, update the gist too (edit it on GitHub, or
+     `gh gist edit 4f76c57f1ce6a117226d3fa62efb9f59 -f privacy-policy.md PRIVACY.md`), so the stores' link stays current.
    - **Permission justification:** see `STORE-LISTING.md`. The only permission is the list of news sites, which it
      needs to read the address of tabs on those sites.
 4. Optional: publish the same zip to [Microsoft Edge Add-ons](https://partner.microsoft.com/dashboard/microsoftedge)

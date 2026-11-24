@@ -7,6 +7,6 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node scripts/build.mjs && node --test test/*.test.mjs",
-    "package": "node scripts/build.mjs && node --test test/*.test.mjs && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+    "package": "node scripts/build.mjs && node --test test/*.test.mjs && node scripts/package.mjs"
   }
 }

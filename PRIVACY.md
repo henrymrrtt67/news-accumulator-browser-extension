@@ -21,7 +21,7 @@ Last updated: 24 November 2026
 - **Welcome page:** shown once when you install the extension. It's part of the extension and loads nothing from
   the internet.
 - **What it stores:** nothing about you. The outlet list is part of the extension itself.
-- **Analytics:** none. The developer sees only the aggregate install and usage counts that the Chrome Web Store
-  provides to all developers.
+- **Analytics:** none. The developer sees only the aggregate install and usage counts that the extension stores
+  (Chrome Web Store, Microsoft Edge Add-ons and Firefox Add-ons) provide to all developers.
 
 Questions: contact the developer through the extension's store listing.

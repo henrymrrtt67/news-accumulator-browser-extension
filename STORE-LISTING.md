@@ -46,5 +46,6 @@ tab on those sites and show which company owns that outlet, and read the tab's t
 coverage of the article. It does not read page content, does not run on any other site, and sends no data
 anywhere: a search only runs if the user clicks its link.
 
-**Data usage** (privacy practices tab): tick "This item does not collect user data". Privacy policy URL: a public
-copy of `PRIVACY.md`.
+**Data usage** (privacy practices tab): tick "This item does not collect user data". Privacy policy URL:
+https://gist.github.com/henrymrrtt67/4f76c57f1ce6a117226d3fa62efb9f59 (a public copy of `PRIVACY.md`; use the same
+link for Edge Add-ons and Firefox Add-ons).
