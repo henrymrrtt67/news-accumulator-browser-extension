@@ -48,4 +48,4 @@ jobs:
         working-directory: extension
         run: |
           echo "::notice::NEWS_ACCUMULATOR_TOKEN isn't set, so this only tests the committed data (no rebuild from the app)."
-          node --test test/
+          node --test test/*.test.mjs

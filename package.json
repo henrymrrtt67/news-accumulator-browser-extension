@@ -6,7 +6,7 @@
   "description": "Browser extension showing who owns the Australian news site you're reading. Market test for News Accumulator.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node --test test/",
-    "package": "node scripts/build.mjs && node --test test/ && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+    "test": "node scripts/build.mjs && node --test test/*.test.mjs",
+    "package": "node scripts/build.mjs && node --test test/*.test.mjs && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
   }
 }
