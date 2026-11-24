@@ -137,7 +137,7 @@ project and its privacy approach, with a "Support me on Ko-fi" button. The popup
 
 The Ko-fi link is set in `src/lib/project.js` (`SUPPORT_URL`). The extension only *links* to Ko-fi: Chrome
 extensions may not load outside code, so Ko-fi's floating widget script can't be used here (it can go on a normal
-website such as News Accumulator itself). **The mission section in `welcome.html` (and its paragraph in `STORE-LISTING.md`) is a TODO for you to write;
+website such as News Accumulator itself). 
 `npm run package` refuses to build the store zip until it's done.**
 
 On the Web Store listing, the support link can also go in the description and the "Support URL" field isn't
