@@ -103,6 +103,23 @@ for (const o of outlets) {
     seen.set(rule, o.name);
   }
 }
+// Sites the popup's "Find other coverage" searches for each owner: every site it has, or for owners with more
+// than a search can take, the list in extra-outlets.json.
+const MAX_SEARCH_SITES = 6;
+for (const owner of owners) {
+  const sites = [...new Set(outlets.filter((o) => o.owner === owner.key).flatMap((o) => o.match.map((rule) => rule.split("/")[0])))];
+  const chosen = extra.searchSites?.[owner.key];
+  if (chosen) {
+    for (const s of chosen) if (!sites.includes(s)) errors.push(`searchSites.${owner.key}: "${s}" isn't one of ${owner.name}'s sites`);
+    if (chosen.length > MAX_SEARCH_SITES) errors.push(`searchSites.${owner.key}: at most ${MAX_SEARCH_SITES} sites`);
+    owner.searchSites = chosen;
+  } else if (sites.length > MAX_SEARCH_SITES) {
+    errors.push(`${owner.name} has ${sites.length} sites: list up to ${MAX_SEARCH_SITES} of them under searchSites in extra-outlets.json`);
+  } else {
+    owner.searchSites = sites;
+  }
+}
+
 if (errors.length) {
   console.error("Build failed:\n  " + errors.join("\n  "));
   process.exit(1);

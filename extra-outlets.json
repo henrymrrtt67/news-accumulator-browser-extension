@@ -10,9 +10,19 @@
     "guardian": "GDN",
     "conversation": "TC",
     "independent": "IND",
-    "socialist-alternative": "SA"
+    "socialist-alternative": "SA",
+    "starnews": "SNG",
+    "timesnews": "TNG"
   },
-  "_skipSources": "App sources the extension doesn't need as separate outlets: The West's regional feed is replaced by each regional paper's own section below.",
+  "_searchSites": "The sites the popup's \"Find other coverage\" searches for each owner. Owners with six sites or fewer search all of them; owners with more need a list here (at most six, each one of that owner's domains), because a search can only take so many.",
+  "searchSites": {
+    "nine": ["smh.com.au", "theage.com.au", "afr.com", "brisbanetimes.com.au", "watoday.com.au", "9news.com.au"],
+    "newscorp": ["news.com.au", "dailytelegraph.com.au", "heraldsun.com.au", "couriermail.com.au", "adelaidenow.com.au", "theaustralian.com.au"],
+    "acm": ["canberratimes.com.au", "newcastleherald.com.au", "illawarramercury.com.au", "examiner.com.au", "bordermail.com.au", "bendigoadvertiser.com.au"],
+    "independent": ["crikey.com.au", "region.com.au", "reneweconomy.com.au", "themandarin.com.au", "innovationaus.com"],
+    "starnews": ["starweekly.com.au", "sunraysiadaily.com.au", "borderwatch.com.au", "portlincolntimes.com.au", "bundabergtoday.com.au", "cqtoday.com.au"]
+  },
+  "_skipSources":"App sources the extension doesn't need as separate outlets: The West's regional feed is replaced by each regional paper's own section below.",
   "skipSources": [
     "the-west-regional"
   ],
@@ -24,7 +34,8 @@
     ]
   },
   "sectionFeedHosts": [
-    "thewest.com.au"
+    "thewest.com.au",
+    "timesnewsgroup.com.au"
   ],
 
   "_sectionFeedHosts": "Sites where a feed under a section (thewest.com.au/news/broome-advertiser/rss) is that section's own paper.",
