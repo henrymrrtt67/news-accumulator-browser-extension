@@ -1,0 +1,41 @@
+/* Welcome / about page. Same palette as the popup and the News Accumulator site. */
+:root {
+  --bg: #f7f5f0; --surface: #ffffff; --text: #1c1b19; --muted: #6b6760; --line: #e4e0d7; --accent: #0b5cad;
+  --kofi: #00b9fe;
+  --font: Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131312; --surface: #1c1c1a; --text: #ecebe7; --muted: #a19d94; --line: #2f2e2b; --accent: #74b3f0; color-scheme: dark; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 var(--font); color: var(--text); background: var(--bg); }
+a { color: var(--accent); }
+.page { max-width: 680px; margin: 0 auto; padding: 48px 24px 64px; }
+h1, h2 { line-height: 1.2; margin: 0 0 10px; }
+h1 { font-size: 40px; }
+h2 { font-size: 22px; }
+p { margin: 0 0 12px; }
+section { margin-top: 36px; }
+
+.hero .mark { display: block; margin-bottom: 18px; }
+.hero .mark img { display: block; height: 40px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.lede { font-size: 19px; color: var(--muted); }
+
+.steps, .facts { padding-left: 22px; margin: 0; }
+.steps li, .facts li { margin-bottom: 8px; }
+.badge { display: inline-block; min-width: 22px; padding: 0 5px; border-radius: 4px; background: var(--c); color: #fff;
+  font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; vertical-align: 1px; }
+
+.support { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.support-button { display: inline-block; margin: 4px 0 10px; padding: 11px 22px; border-radius: 10px;
+  background: var(--kofi); color: #fff; font-weight: 700; text-decoration: none; }
+.support-button:hover { filter: brightness(1.06); }
+
+footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; }
+.small { font-size: 13.5px; }
+.muted { color: var(--muted); }
+
+.todo { padding: 10px 14px; border: 2px dashed #c77700; border-radius: 8px; color: #c77700; font-weight: 600; }

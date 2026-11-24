@@ -1,0 +1,67 @@
+/* Matches the News Accumulator site: same palette, light and dark. */
+:root {
+  --bg: #f7f5f0; --surface: #ffffff; --text: #1c1b19; --muted: #6b6760; --line: #e4e0d7;
+  --accent: #0b5cad; --warn: #c77700;
+  --font: Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131312; --surface: #1c1c1a; --text: #ecebe7; --muted: #a19d94; --line: #2f2e2b; --accent: #74b3f0; color-scheme: dark; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; width: 360px; max-height: 580px; font: 14px/1.45 var(--font); color: var(--text); background: var(--bg); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+p { margin: 0; }
+
+.top { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.mark, .mark img { display: block; height: 18px; }
+.brand { font-weight: 700; font-size: 15px; }
+
+main { padding: 12px 14px 4px; }
+section { margin-bottom: 14px; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.outlet-name { font-size: 20px; }
+.outlet-meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.muted { color: var(--muted); }
+
+.owner { --c: #868e96; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; }
+.owner-name { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+.owner-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.owner-kind { color: var(--muted); font-size: 12.5px; margin: 2px 0 8px; }
+.quote { margin: 0 0 8px; padding-left: 10px; border-left: 2px solid var(--line); font-size: 14px; }
+.quote footer { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.summary { font-size: 13px; color: var(--muted); }
+.owner-site { margin-top: 8px; font-size: 13px; }
+
+.siblings-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.outlet-list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.outlet-list li { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.outlet-list li.current a { font-weight: 700; color: var(--text); }
+.outlet-list li.current::after { content: " (this site)"; color: var(--muted); }
+.show-all, .link { font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+.browse { text-align: center; border-top: 1px solid var(--line); padding-top: 6px; }
+
+.search-wrap { margin-bottom: 10px; }
+.search { width: 100%; font: inherit; font-size: 13.5px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+.search::placeholder { color: var(--muted); }
+.search:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.empty { font-size: 13px; margin-bottom: 10px; }
+
+.owners { display: flex; flex-direction: column; gap: 6px; }
+.owner-row { --c: #868e96; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.owner-row summary { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13.5px; }
+.owner-row-name { font-weight: 600; white-space: nowrap; flex: none; }
+.owner-row-kind { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.owner-row-count { margin-left: auto; flex: none; font-variant-numeric: lining-nums tabular-nums; }
+.owner-row .summary { margin: 6px 0; }
+
+.foot { padding: 8px 14px 12px; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--line); }
+.foot p + p { margin-top: 2px; }
+
+.foot-links { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
+.foot-links .support { padding: 4px 10px; border-radius: 7px; background: #00b9fe; color: #fff; font-weight: 600; }
+.foot-links .support:hover { text-decoration: none; filter: brightness(1.06); }

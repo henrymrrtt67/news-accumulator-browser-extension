@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Who owns this? About the project</title>
+  <link rel="stylesheet" href="welcome.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <picture class="mark">
+        <source srcset="icons/bullpen-logo-light.svg" media="(prefers-color-scheme: dark)" />
+        <img src="icons/bullpen-logo.svg" alt="" />
+      </picture>
+      <p class="eyebrow">Thanks for installing</p>
+      <h1>Who owns this?</h1>
+      <p class="lede">
+        Australian news is owned by a small number of companies, and it isn't always obvious who's behind
+        the site you're reading. This extension tells you, right in your toolbar.
+      </p>
+    </header>
+
+    <section>
+      <h2>How to use it</h2>
+      <ol class="steps">
+        <li><strong>Pin it.</strong> Click the puzzle-piece icon in your browser's toolbar, then the pin next to
+          "Bullpen. Who owns this?".</li>
+        <li><strong>Read the news as usual.</strong> On a news site the icon shows a coloured badge for its owner:
+          <span class="badge" style="--c:#1971c2">9</span> Nine, <span class="badge" style="--c:#495057">NC</span>
+          News Corp, <span class="badge" style="--c:#e03131">7</span> Seven,
+          <span class="badge" style="--c:#5f3dc4">ACM</span> Australian Community Media,
+          <span class="badge" style="--c:#d9480f">ABC</span> and more.</li>
+        <li><strong>Click the icon</strong> to see who the owner is, how it describes itself, whether the site is
+          subscriber-only, and every other outlet the same company owns.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What I'm trying to do</h2>
+      <!-- TODO (Henry): write the mission in your own words: why you're building this, what News Accumulator is,
+           and how this extension fits in (e.g. it's testing whether people want the bigger project).
+           `npm run package` refuses to build the store zip while this TODO is here. -->
+      <p>I am Henry Merritt and I am looking to create a greater news accumulation app for everyday Australians wanting to keep up to date with the news that matters to them. In the future I will be creating an application that will highlight news that is local to the reader, by allowing the app to either read your location and highlighting the local news, or selecting a part of the country and finding their local news.</p>
+    </section>
+
+    <section>
+      <h2>Private by design</h2>
+      <ul class="facts">
+        <li>No account, no ads, no tracking.</li>
+        <li>It only works on the news sites it knows about, and matches them on your computer.</li>
+        <li>Nothing you browse is ever sent anywhere, including to me.</li>
+      </ul>
+    </section>
+
+    <section class="support">
+      <h2>Support the project</h2>
+      <p>
+        The extension is free and always will be. If you'd like to help with the time it takes to build and keep
+        the ownership data up to date, you can chip in on Ko-fi. It's completely optional, and it's a personal
+        contribution to an independent project, not a donation to a charity.
+      </p>
+      <a class="support-button" data-support-link>♥ Support me on Ko-fi</a>
+      <p class="small muted">Opens Ko-fi's website. Payments are handled entirely by Ko-fi.</p>
+    </section>
+
+    <footer class="small muted">
+      Ownership details come from the companies' own websites and public records; mastheads change hands, so tell
+      me if something's out of date.
+    </footer>
+  </main>
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>

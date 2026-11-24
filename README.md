@@ -1,0 +1,131 @@
+# Who owns this? (News Accumulator browser extension)
+
+A small Chrome/Edge extension that shows **who owns the Australian news site you're reading**. On a news site the
+toolbar icon shows the owner's badge in their colour (a blue **9** on smh.com.au, **NC** on dailytelegraph.com.au).
+Click it to see the outlet, its owner and the owner type, whether it's paywalled, the area it serves, the owner's
+description of itself, and **every other outlet that owner runs**.
+
+It's the cheapest possible test of whether people want what [News Accumulator](../news-accumulator) does. There's
+no server and no tracking: it works entirely from data bundled into the extension. Demand is measured through the
+Chrome Web Store's own statistics (see [Measuring the market](#measuring-the-market)).
+
+Covers 114 outlets across 111 sites: everything in the app's `sources.json` plus News Corp's metro papers, ACM's
+regional and rural papers, and Seven West's WA regional papers (see `extra-outlets.json`).
+
+## Try it locally (2 minutes)
+
+1. `npm run build` (needs Node 20+). This generates `src/data/outlets.json` and `src/manifest.json`.
+2. Open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, click **Load unpacked** and pick
+   the `src` folder.
+3. Pin the extension (puzzle-piece icon, then the pin), then visit smh.com.au, abc.net.au or
+   thewest.com.au/news/broome-advertiser.
+
+After changing anything, run `npm run build` again and click the reload icon on the extension's card.
+
+To preview the popup without installing, serve `src/` and open
+`popup.html?url=https://www.smh.com.au/` in a browser.
+
+## Project layout
+
+| Path | What it is |
+|---|---|
+| `extra-outlets.json` | Outlets beyond the app's sources, badge text per owner, and matching rules. **Edit this to add outlets.** |
+| `manifest.template.json` | Extension manifest; `host_permissions` is filled in by the build |
+| `scripts/build.mjs` | Merges the app's `sources.json` with `extra-outlets.json`, checks it, writes `src/data/outlets.json` and `src/manifest.json` |
+| `scripts/package.ps1` | Zips `src/` into `dist/` for the store |
+| `scripts/make-icons.ps1` | Renders `assets/bullpen-icon.svg` to the PNG icons in `src/icons` (needs Chrome or Edge) |
+| `src/background.js` | Sets the per-tab badge |
+| `src/popup.*` | The popup |
+| `src/lib/match.js` | URL → outlet matching, shared by all of the above and the tests |
+| `test/` | `npm test` |
+
+The build reads the app's `../news-accumulator/src/NewsAccumulator.Web/sources.json` by default, so owners,
+colours, quotes and paywall flags always match the app. Pass another path as an argument or set
+`NEWS_ACCUMULATOR_SOURCES`. A built copy of the data is in `src/data/`, so the extension itself doesn't need the app.
+
+### Adding an outlet
+
+Add an entry to `extra-outlets.json`:
+
+```json
+{ "name": "Gold Coast Bulletin", "owner": "newscorp", "location": "Gold Coast", "states": ["QLD"], "match": ["goldcoastbulletin.com.au"] }
+```
+
+- `match` is a bare domain (subdomains are included) or a domain plus a path for a section of a bigger site
+  (`thewest.com.au/news/broome-advertiser`). The most specific rule wins.
+- Set `"paywalled": true` only if you've checked.
+- Using the same `owner` and `name` as an existing outlet just adds domains to it (for merged papers whose old
+  domain now redirects).
+
+- When the app's `sources.json` gains an outlet that's also listed here, the build just skips the duplicate
+  domains, so you can then delete the entry here (keep any extra domains it adds).
+- `sectionFeedHosts` lists sites where a feed under a section is a separate paper: on thewest.com.au,
+  `/news/broome-advertiser/rss` is the Broome Advertiser, while the main `/rss` feed is The West Australian.
+
+The build fails if an owner is unknown or two outlets claim the same domain.
+
+## Publishing
+
+1. Register a [Chrome Web Store developer account](https://chrome.google.com/webstore/devconsole) (one-off US$5 fee).
+2. `npm run package` builds, tests and writes `dist/who-owns-this-<version>.zip`. Bump `version` in
+   `manifest.template.json` for each upload.
+3. In the developer dashboard: **New item**, upload the zip, then fill in the listing using `STORE-LISTING.md`.
+   - **Privacy practices:** the extension collects no user data. Use `PRIVACY.md` as the privacy policy (host it
+     anywhere public, e.g. a GitHub Pages page or gist).
+   - **Permission justification:** see `STORE-LISTING.md`. The only permission is the list of news sites, which it
+     needs to read the address of tabs on those sites.
+4. Optional: publish the same zip to [Microsoft Edge Add-ons](https://partner.microsoft.com/dashboard/microsoftedge)
+   (free) to reach Edge users too.
+
+Review usually takes a few days. Consider **Unlisted** visibility first, then share the link with a few people and
+fix anything they find before going public.
+
+## About page and support link
+
+On first install the extension opens `src/welcome.html`, which explains what it does, the wider News Accumulator
+project and its privacy approach, with a "Support me on Ko-fi" button. The popup footer links to the same page
+("About this project") and to Ko-fi ("Support me").
+
+The Ko-fi link is set in `src/lib/project.js` (`SUPPORT_URL`). The extension only *links* to Ko-fi: Chrome
+extensions may not load outside code, so Ko-fi's floating widget script can't be used here (it can go on a normal
+website such as News Accumulator itself). **The mission section in `welcome.html` (and its paragraph in `STORE-LISTING.md`) is a TODO for you to write;
+`npm run package` refuses to build the store zip until it's done.**
+
+On the Web Store listing, the support link can also go in the description and the "Support URL" field isn't
+for donations (it's for help), so leave that pointing at a contact or GitHub page.
+
+## Measuring the market
+
+No tracking code is used. The Chrome Web Store developer dashboard gives you, per day:
+
+| Metric | What it tells you |
+|---|---|
+| **Store listing views** (impressions, page views) | How many people were curious enough to look |
+| **Installs** and install rate (installs ÷ page views) | Whether the pitch works |
+| **Weekly users** | Whether people keep it. The most important number: installs without weekly users means it's not useful enough day to day |
+| **Uninstalls** | How fast people drop it |
+| **By region, language, OS** | Whether it's mainly Australian readers, as expected |
+
+Ways to get a clearer signal:
+
+- **Link Google Analytics 4 to the store listing** (dashboard → Store listing → Google Analytics ID). This tracks
+  visitors to your *listing page* only, not extension users, so no privacy policy change is needed.
+- **Tag your links** (`?utm_source=reddit` etc. on the listing URL) when you share it in different places
+  (r/australia, media and journalism groups, newsletters, LinkedIn) to see which audiences convert.
+- **Watch weekly users after week 2–4**, not first-day installs. A rough benchmark for a niche extension: a few
+  hundred weekly users from a small amount of sharing suggests real interest.
+- **Ratings and reviews** on the listing say *why*. Ask early users directly.
+- For a comparison of market size: Australian news sites get millions of visits a day, and most Chrome/Edge users can
+  install extensions. Interest from people who care about media ownership (journalists, students, politically
+  engaged readers) is the realistic early market.
+
+If the numbers are promising, the next step is the full version: a hosted copy of News Accumulator and an extension
+that also shows "other coverage of this story" and free-to-read alternatives.
+
+## Limitations
+
+- Chrome and Edge only (Manifest V3). Firefox would need small changes.
+- Ownership data is a snapshot from 23 November 2026. Mastheads change hands, so update `extra-outlets.json` and
+  republish now and then.
+- News Corp's regional titles mostly live on the metro sites' domains now (e.g. Toowoomba under couriermail.com.au),
+  so they show as the metro paper.

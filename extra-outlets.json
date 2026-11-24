@@ -1,0 +1,77 @@
+{
+  "_about": "Outlets the extension recognises in addition to the ones in the News Accumulator app's sources.json. Owners, colours and descriptions come from sources.json; this file only adds outlets, badge text and a few matching rules. Run `npm run build` after editing.",
+  "badges": {
+    "abc": "ABC",
+    "sbs": "SBS",
+    "nine": "9",
+    "newscorp": "NC",
+    "seven": "7",
+    "acm": "ACM",
+    "guardian": "GDN",
+    "conversation": "TC",
+    "independent": "IND",
+    "socialist-alternative": "SA"
+  },
+  "_skipSources": "App sources the extension doesn't need as separate outlets: The West's regional feed is replaced by each regional paper's own section below.",
+  "skipSources": [
+    "the-west-regional"
+  ],
+  "_sourceMatches": "Sites that aren't on the same domain as the app's feed URL.",
+  "sourceMatches": {
+    "riotact": [
+      "region.com.au",
+      "the-riotact.com"
+    ]
+  },
+  "sectionFeedHosts": [
+    "thewest.com.au"
+  ],
+
+  "_sectionFeedHosts": "Sites where a feed under a section (thewest.com.au/news/broome-advertiser/rss) is that section's own paper.",
+
+  "outlets": [
+    { "name": "9News", "owner": "nine", "location": "Nationwide", "match": ["9news.com.au", "nine.com.au"] },
+
+    { "name": "The Daily Telegraph", "owner": "newscorp", "location": "Sydney & NSW", "states": ["NSW"], "match": ["dailytelegraph.com.au"] },
+    { "name": "Herald Sun", "owner": "newscorp", "location": "Melbourne & Victoria", "states": ["VIC"], "match": ["heraldsun.com.au"] },
+    { "name": "The Courier-Mail", "owner": "newscorp", "location": "Brisbane & Queensland", "states": ["QLD"], "match": ["couriermail.com.au"] },
+    { "name": "The Advertiser", "owner": "newscorp", "location": "Adelaide & South Australia", "states": ["SA"], "match": ["adelaidenow.com.au"] },
+    { "name": "The Mercury", "owner": "newscorp", "location": "Hobart & Tasmania", "states": ["TAS"], "match": ["themercury.com.au"] },
+    { "name": "Gold Coast Bulletin", "owner": "newscorp", "location": "Gold Coast", "states": ["QLD"], "match": ["goldcoastbulletin.com.au"] },
+    { "name": "Townsville Bulletin", "owner": "newscorp", "location": "Townsville & North Queensland", "states": ["QLD"], "match": ["townsvillebulletin.com.au"] },
+    { "name": "The Weekly Times", "owner": "newscorp", "location": "Nationwide", "match": ["weeklytimesnow.com.au"] },
+
+    { "name": "Bega District News", "owner": "acm", "location": "Bega Valley", "states": ["NSW"], "paywalled": true, "match": ["bombalatimes.com.au"] },
+    { "name": "Cootamundra Herald", "owner": "acm", "location": "Cootamundra", "states": ["NSW"], "paywalled": true, "match": ["cootamundraherald.com.au"] },
+    { "name": "Eastern Riverina Chronicle", "owner": "acm", "location": "Eastern Riverina", "states": ["NSW"], "paywalled": true, "match": ["easternriverinachronicle.com.au"] },
+    { "name": "Harden Murrumburrah Express", "owner": "acm", "location": "Harden", "states": ["NSW"], "paywalled": true, "match": ["hardenexpress.com.au"] },
+    { "name": "Manning River Times", "owner": "acm", "location": "Taree & Manning Valley", "states": ["NSW"], "paywalled": true, "match": ["winghamchronicle.com.au"] },
+    { "name": "The Armidale Express", "owner": "acm", "location": "Armidale & New England", "states": ["NSW"], "paywalled": true, "match": ["guyraargus.com.au"] },
+    { "name": "The Macleay Argus", "owner": "acm", "location": "Kempsey & Macleay Valley", "states": ["NSW"], "paywalled": true, "match": ["nambuccaguardian.com.au", "bellingencourier.com.au"] },
+    { "name": "St George & Sutherland Shire Leader", "owner": "acm", "location": "St George & Sutherland Shire", "states": ["NSW"], "paywalled": true, "match": ["theleader.com.au"] },
+    { "name": "Redland City Bulletin", "owner": "acm", "location": "Redland City", "states": ["QLD"], "paywalled": true, "match": ["redlandcitybulletin.com.au"] },
+    { "name": "Bunbury Mail", "owner": "acm", "location": "Bunbury & Collie", "states": ["WA"], "paywalled": true, "match": ["bunburymail.com.au", "colliemail.com.au"] },
+    { "name": "Illawarra Mercury", "owner": "acm", "location": "Kiama", "states": ["NSW"], "paywalled": true, "match": ["kiamaindependent.com.au"], "_note": "Kiama Independent now redirects to the Illawarra Mercury" },
+    { "name": "Newcastle Herald", "owner": "acm", "location": "Lake Macquarie", "states": ["NSW"], "paywalled": true, "match": ["lakesmail.com.au", "newcastlestar.com.au"], "_note": "Lakes Mail and Newcastle Star now redirect to the Newcastle Herald" },
+    { "name": "The Northern Daily Leader", "owner": "acm", "location": "Walcha", "states": ["NSW"], "paywalled": true, "match": ["walchanewsonline.com.au"], "_note": "Walcha News now redirects to the Northern Daily Leader" },
+    { "name": "The Land", "owner": "acm", "location": "Rural New South Wales", "states": ["NSW"], "paywalled": true, "match": ["theland.com.au"] },
+    { "name": "Queensland Country Life", "owner": "acm", "location": "Rural Queensland", "states": ["QLD"], "paywalled": true, "match": ["queenslandcountrylife.com.au"] },
+    { "name": "Farm Weekly", "owner": "acm", "location": "Rural Western Australia", "states": ["WA"], "paywalled": true, "match": ["farmweekly.com.au", "avonadvocate.com.au"] },
+    { "name": "Stock & Land", "owner": "acm", "location": "Rural Victoria", "states": ["VIC"], "paywalled": true, "match": ["stockandland.com.au"] },
+    { "name": "Stock Journal", "owner": "acm", "location": "Rural South Australia", "states": ["SA"], "paywalled": true, "match": ["stockjournal.com.au"] },
+    { "name": "North Queensland Register", "owner": "acm", "location": "Northern Queensland", "states": ["QLD"], "paywalled": true, "match": ["northqueenslandregister.com.au"] },
+
+    { "name": "Albany Advertiser", "owner": "seven", "location": "Albany & Great Southern", "states": ["WA"], "paywalled": true, "match": ["thewest.com.au/news/albany-advertiser"] },
+    { "name": "Geraldton Guardian", "owner": "seven", "location": "Geraldton", "states": ["WA"], "paywalled": true, "match": ["thewest.com.au/news/geraldton-guardian"] },
+    { "name": "Kalgoorlie Miner", "owner": "seven", "location": "Kalgoorlie-Boulder & Goldfields", "states": ["WA"], "paywalled": true, "match": ["thewest.com.au/news/kalgoorlie-miner"] },
+    { "name": "South Western Times", "owner": "seven", "location": "Bunbury & South West", "states": ["WA"], "paywalled": true, "match": ["thewest.com.au/news/south-western-times"] },
+
+    { "name": "Wimmera Mallee News (Wimmera Mail-Times & The Horsham Times)", "owner": "independent", "location": "Horsham, the Wimmera & the Mallee", "states": ["VIC"], "match": ["wimmeramalleenews.com.au", "mailtimes.com.au", "thehorshamtimes.com.au"], "_note": "One site under three domains. Wimmera Mallee News bought the Wimmera Mail-Times from ACM in February 2025 and publishes it with The Horsham Times" },
+    { "name": "Cowra Guardian", "owner": "independent", "location": "Cowra & Canowindra", "states": ["NSW"], "match": ["cowraguardian.com.au", "canowindranews.com.au"], "_note": "Mid West Media (Provincial Press Group); bought from ACM in 2023. Canowindra News now redirects here" },
+    { "name": "Forbes Advocate", "owner": "independent", "location": "Forbes", "states": ["NSW"], "match": ["forbesadvocate.com.au"], "_note": "Mid West Media (Provincial Press Group); bought from ACM in 2023" },
+    { "name": "Parkes Champion-Post", "owner": "independent", "location": "Parkes", "states": ["NSW"], "match": ["parkeschampionpost.com.au"], "_note": "Mid West Media (Provincial Press Group); bought from ACM in 2023" },
+    { "name": "Young Witness", "owner": "independent", "location": "Young & the Hilltops", "states": ["NSW"], "match": ["youngwitness.com.au"], "_note": "Mid West Media (Provincial Press Group); bought from ACM in 2023" },
+    { "name": "Grenfell Record", "owner": "independent", "location": "Grenfell", "states": ["NSW"], "match": ["grenfellrecord.com.au"], "_note": "Mid West Media (Provincial Press Group); bought from ACM in 2023" },
+    { "name": "Boorowa News", "owner": "independent", "location": "Boorowa", "states": ["NSW"], "match": ["boorowanewsonline.com.au"], "_note": "Mid West Media (Provincial Press Group); bought from ACM in 2023" }
+  ]
+}

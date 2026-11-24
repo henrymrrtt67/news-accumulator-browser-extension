@@ -1,0 +1,1649 @@
+{
+  "generated": "2026-11-23T23:49:56.699Z",
+  "owners": [
+    {
+      "key": "abc",
+      "name": "ABC",
+      "kind": "Public broadcaster",
+      "colour": "#d9480f",
+      "description": "Australian Broadcasting Corporation. Government funded, independent statutory body.",
+      "about": "The ABC's purpose is to deliver valued services that reflect and contribute to Australian society, culture and identity.",
+      "aboutSource": "https://www.abc.net.au/about",
+      "website": "https://www.abc.net.au/about",
+      "badge": "ABC"
+    },
+    {
+      "key": "sbs",
+      "name": "SBS",
+      "kind": "Public broadcaster",
+      "colour": "#c2255c",
+      "description": "Special Broadcasting Service. Government funded, multicultural remit.",
+      "about": "As Australia’s most diverse broadcaster, the Special Broadcasting Service (SBS) holds a unique place in the Australian media landscape, inspiring all Australians to explore, respect and celebrate our diverse world and in doing so, contributes to an inclusive and cohesive society.",
+      "aboutSource": "https://www.sbs.com.au/aboutus/who-we-are/",
+      "website": "https://www.sbs.com.au/aboutus/",
+      "badge": "SBS"
+    },
+    {
+      "key": "nine",
+      "name": "Nine Entertainment",
+      "kind": "Commercial",
+      "colour": "#1971c2",
+      "description": "Owns The Sydney Morning Herald, The Age, Brisbane Times, WAtoday, AFR and Channel 9.",
+      "about": "While our brand has a long history, we also continue to make history as Australia’s largest locally owned media company, following our merger with Fairfax Media in December 2018, and our merger with Macquarie Media in November 2019.",
+      "aboutSource": "https://www.nineforbrands.com.au/our-history/",
+      "website": "https://www.nineforbrands.com.au/",
+      "badge": "9"
+    },
+    {
+      "key": "newscorp",
+      "name": "News Corp Australia",
+      "kind": "Commercial",
+      "colour": "#495057",
+      "description": "Owns The Australian, news.com.au, News24 (formerly Sky News Australia) and most capital-city tabloids.",
+      "about": null,
+      "aboutSource": null,
+      "website": "https://www.newscorpaustralia.com/",
+      "badge": "NC"
+    },
+    {
+      "key": "seven",
+      "name": "Seven Media Group",
+      "kind": "Commercial",
+      "colour": "#e03131",
+      "description": "Formerly Seven West Media; merged with Southern Cross Media Group in January 2026. Owns Channel 7 / 7NEWS, The West Australian and PerthNow.",
+      "about": "Seven West Media merged with Southern Cross Media Group (ASX: SXL) in January 2026 to create one of Australia’s most prominent media companies, with a market-leading presence across broadcast television, audio, publishing and digital. The merged entity has since renamed to Seven Media Group.",
+      "aboutSource": "https://www.sevenwestmedia.com.au/about-us",
+      "website": "https://www.sevenwestmedia.com.au/",
+      "badge": "7"
+    },
+    {
+      "key": "acm",
+      "name": "Australian Community Media",
+      "kind": "Commercial",
+      "colour": "#5f3dc4",
+      "description": "Owns The Canberra Times and many regional mastheads.",
+      "about": "ACM is Australia’s leading regional and rural digital media company evolving to meet the needs of the modern news consumer.",
+      "aboutSource": "https://www.acm.media/",
+      "website": "https://www.acm.media/",
+      "badge": "ACM"
+    },
+    {
+      "key": "guardian",
+      "name": "Guardian Media Group",
+      "kind": "Trust-owned",
+      "colour": "#0b7285",
+      "description": "Owned by the Scott Trust. Publishes Guardian Australia.",
+      "about": null,
+      "aboutSource": null,
+      "website": "https://www.theguardian.com/about",
+      "badge": "GDN"
+    },
+    {
+      "key": "conversation",
+      "name": "The Conversation",
+      "kind": "Not-for-profit",
+      "colour": "#2b8a3e",
+      "description": "Academic-written journalism, published under Creative Commons.",
+      "about": "The Conversation Australia and New Zealand is a unique collaboration between academics and journalists, and is the world's leading publisher of research-based news and analysis.",
+      "aboutSource": "https://theconversation.com/au/who-we-are",
+      "website": "https://theconversation.com/au/who-we-are",
+      "badge": "TC"
+    },
+    {
+      "key": "independent",
+      "name": "Independent",
+      "kind": "Independent",
+      "colour": "#e8590c",
+      "description": "Smaller independently owned outlets.",
+      "about": null,
+      "aboutSource": null,
+      "website": null,
+      "badge": "IND"
+    },
+    {
+      "key": "socialist-alternative",
+      "name": "Socialist Alternative",
+      "kind": "Political organisation",
+      "colour": "#9c36b5",
+      "description": "Revolutionary socialist organisation. Publishes Red Flag.",
+      "about": null,
+      "aboutSource": null,
+      "website": "https://www.socialistalternative.org.au/",
+      "badge": "SA"
+    }
+  ],
+  "outlets": [
+    {
+      "name": "7NEWS",
+      "owner": "seven",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "7news.com.au"
+      ]
+    },
+    {
+      "name": "9News",
+      "owner": "nine",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "9news.com.au",
+        "nine.com.au"
+      ]
+    },
+    {
+      "name": "ABC News",
+      "owner": "abc",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "abc.net.au"
+      ]
+    },
+    {
+      "name": "Albany Advertiser",
+      "owner": "seven",
+      "location": "Albany & Great Southern",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "thewest.com.au/news/albany-advertiser"
+      ]
+    },
+    {
+      "name": "Augusta-Margaret River Times",
+      "owner": "seven",
+      "location": "Margaret River & Augusta",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/augusta-margaret-river-times"
+      ]
+    },
+    {
+      "name": "Australian Financial Review",
+      "owner": "nine",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "afr.com"
+      ]
+    },
+    {
+      "name": "Bay Post-Moruya Examiner",
+      "owner": "acm",
+      "location": "Batemans Bay & Moruya",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "batemansbaypost.com.au"
+      ]
+    },
+    {
+      "name": "Bega District News",
+      "owner": "acm",
+      "location": "Bega Valley",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "begadistrictnews.com.au",
+        "bombalatimes.com.au"
+      ]
+    },
+    {
+      "name": "Bendigo Advertiser",
+      "owner": "acm",
+      "location": "Bendigo & central Victoria",
+      "states": [
+        "VIC"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "bendigoadvertiser.com.au"
+      ]
+    },
+    {
+      "name": "Blue Mountains Gazette",
+      "owner": "acm",
+      "location": "Katoomba & the Blue Mountains",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "bluemountainsgazette.com.au"
+      ]
+    },
+    {
+      "name": "Boorowa News",
+      "owner": "independent",
+      "location": "Boorowa",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "boorowanewsonline.com.au"
+      ]
+    },
+    {
+      "name": "Braidwood Times",
+      "owner": "acm",
+      "location": "Braidwood",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "braidwoodtimes.com.au"
+      ]
+    },
+    {
+      "name": "Brisbane Times",
+      "owner": "nine",
+      "location": "Brisbane & Queensland",
+      "states": [
+        "QLD"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "brisbanetimes.com.au"
+      ]
+    },
+    {
+      "name": "Broome Advertiser",
+      "owner": "seven",
+      "location": "Broome & the Kimberley",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/broome-advertiser"
+      ]
+    },
+    {
+      "name": "Bunbury Herald",
+      "owner": "seven",
+      "location": "Bunbury",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/bunbury-herald"
+      ]
+    },
+    {
+      "name": "Bunbury Mail",
+      "owner": "acm",
+      "location": "Bunbury & Collie",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "bunburymail.com.au",
+        "colliemail.com.au"
+      ]
+    },
+    {
+      "name": "Busselton-Dunsborough Times",
+      "owner": "seven",
+      "location": "Busselton & Dunsborough",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/busselton-dunsborough-times"
+      ]
+    },
+    {
+      "name": "Central Western Daily",
+      "owner": "acm",
+      "location": "Orange & the Central West",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "centralwesterndaily.com.au"
+      ]
+    },
+    {
+      "name": "Cootamundra Herald",
+      "owner": "acm",
+      "location": "Cootamundra",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "cootamundraherald.com.au"
+      ]
+    },
+    {
+      "name": "Cowra Guardian",
+      "owner": "independent",
+      "location": "Cowra & Canowindra",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "cowraguardian.com.au",
+        "canowindranews.com.au"
+      ]
+    },
+    {
+      "name": "Crikey",
+      "owner": "independent",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "crikey.com.au"
+      ]
+    },
+    {
+      "name": "Crookwell Gazette",
+      "owner": "acm",
+      "location": "Crookwell & Upper Lachlan",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "crookwellgazette.com.au"
+      ]
+    },
+    {
+      "name": "Daily Liberal",
+      "owner": "acm",
+      "location": "Dubbo & the Orana",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "dailyliberal.com.au"
+      ]
+    },
+    {
+      "name": "Dungog Chronicle",
+      "owner": "acm",
+      "location": "Dungog",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "dungogchronicle.com.au"
+      ]
+    },
+    {
+      "name": "Eastern Riverina Chronicle",
+      "owner": "acm",
+      "location": "Eastern Riverina",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "easternriverinachronicle.com.au"
+      ]
+    },
+    {
+      "name": "Eden Magnet",
+      "owner": "acm",
+      "location": "Eden",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "edenmagnet.com.au"
+      ]
+    },
+    {
+      "name": "Farm Weekly",
+      "owner": "acm",
+      "location": "Rural Western Australia",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "farmweekly.com.au",
+        "avonadvocate.com.au"
+      ]
+    },
+    {
+      "name": "Forbes Advocate",
+      "owner": "independent",
+      "location": "Forbes",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "forbesadvocate.com.au"
+      ]
+    },
+    {
+      "name": "Geelong Advertiser",
+      "owner": "newscorp",
+      "location": "Geelong & the Surf Coast",
+      "states": [
+        "VIC"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "geelongadvertiser.com.au"
+      ]
+    },
+    {
+      "name": "Geraldton Guardian",
+      "owner": "seven",
+      "location": "Geraldton",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "thewest.com.au/news/geraldton-guardian"
+      ]
+    },
+    {
+      "name": "Glen Innes Examiner",
+      "owner": "acm",
+      "location": "Glen Innes",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "gleninnesexaminer.com.au"
+      ]
+    },
+    {
+      "name": "Gloucester Advocate",
+      "owner": "acm",
+      "location": "Gloucester",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "gloucesteradvocate.com.au"
+      ]
+    },
+    {
+      "name": "Gold Coast Bulletin",
+      "owner": "newscorp",
+      "location": "Gold Coast",
+      "states": [
+        "QLD"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "goldcoastbulletin.com.au"
+      ]
+    },
+    {
+      "name": "Goulburn Post",
+      "owner": "acm",
+      "location": "Goulburn",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "goulburnpost.com.au"
+      ]
+    },
+    {
+      "name": "Great Lakes Advocate",
+      "owner": "acm",
+      "location": "Forster & the Great Lakes",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "greatlakesadvocate.com.au"
+      ]
+    },
+    {
+      "name": "Great Southern Herald",
+      "owner": "seven",
+      "location": "Katanning & the Great Southern",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/great-southern-herald"
+      ]
+    },
+    {
+      "name": "Grenfell Record",
+      "owner": "independent",
+      "location": "Grenfell",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "grenfellrecord.com.au"
+      ]
+    },
+    {
+      "name": "Guardian Australia",
+      "owner": "guardian",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "theguardian.com"
+      ]
+    },
+    {
+      "name": "Harden Murrumburrah Express",
+      "owner": "acm",
+      "location": "Harden",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "hardenexpress.com.au"
+      ]
+    },
+    {
+      "name": "Harvey-Waroona Reporter",
+      "owner": "seven",
+      "location": "Harvey & Waroona",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/harvey-waroona-reporter"
+      ]
+    },
+    {
+      "name": "Herald Sun",
+      "owner": "newscorp",
+      "location": "Melbourne & Victoria",
+      "states": [
+        "VIC"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "heraldsun.com.au"
+      ]
+    },
+    {
+      "name": "Illawarra Mercury",
+      "owner": "acm",
+      "location": "Wollongong & the Illawarra",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "illawarramercury.com.au",
+        "kiamaindependent.com.au"
+      ]
+    },
+    {
+      "name": "InnovationAus",
+      "owner": "independent",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "innovationaus.com"
+      ]
+    },
+    {
+      "name": "Kalgoorlie Miner",
+      "owner": "seven",
+      "location": "Kalgoorlie-Boulder & Goldfields",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "thewest.com.au/news/kalgoorlie-miner"
+      ]
+    },
+    {
+      "name": "Lithgow Mercury",
+      "owner": "acm",
+      "location": "Lithgow",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "lithgowmercury.com.au"
+      ]
+    },
+    {
+      "name": "Maitland Mercury",
+      "owner": "acm",
+      "location": "Maitland & the lower Hunter",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "maitlandmercury.com.au"
+      ]
+    },
+    {
+      "name": "Mandurah Mail",
+      "owner": "acm",
+      "location": "Mandurah & the Peel",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "mandurahmail.com.au"
+      ]
+    },
+    {
+      "name": "Manjimup-Bridgetown Times",
+      "owner": "seven",
+      "location": "Manjimup & Bridgetown",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/manjimup-bridgetown-times"
+      ]
+    },
+    {
+      "name": "Manning River Times",
+      "owner": "acm",
+      "location": "Taree & the Manning Valley",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "manningrivertimes.com.au",
+        "winghamchronicle.com.au"
+      ]
+    },
+    {
+      "name": "Midwest Times",
+      "owner": "seven",
+      "location": "Geraldton & the Mid West",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/midwest-times"
+      ]
+    },
+    {
+      "name": "Milton Ulladulla Times",
+      "owner": "acm",
+      "location": "Ulladulla & Milton",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "ulladullatimes.com.au"
+      ]
+    },
+    {
+      "name": "Moree Champion",
+      "owner": "acm",
+      "location": "Moree",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "moreechampion.com.au"
+      ]
+    },
+    {
+      "name": "Mudgee Guardian",
+      "owner": "acm",
+      "location": "Mudgee",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "mudgeeguardian.com.au"
+      ]
+    },
+    {
+      "name": "Muswellbrook Chronicle",
+      "owner": "acm",
+      "location": "Muswellbrook & the upper Hunter",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "muswellbrookchronicle.com.au"
+      ]
+    },
+    {
+      "name": "Narrogin Observer",
+      "owner": "seven",
+      "location": "Narrogin",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/narrogin-observer"
+      ]
+    },
+    {
+      "name": "Narromine News",
+      "owner": "acm",
+      "location": "Narromine",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "narrominenewsonline.com.au"
+      ]
+    },
+    {
+      "name": "Newcastle Herald",
+      "owner": "acm",
+      "location": "Newcastle & the Hunter",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "newcastleherald.com.au",
+        "lakesmail.com.au",
+        "newcastlestar.com.au"
+      ]
+    },
+    {
+      "name": "news.com.au",
+      "owner": "newscorp",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "news.com.au"
+      ]
+    },
+    {
+      "name": "News24 (formerly Sky News Australia)",
+      "owner": "newscorp",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "news24.com.au"
+      ]
+    },
+    {
+      "name": "North Queensland Register",
+      "owner": "acm",
+      "location": "Northern Queensland",
+      "states": [
+        "QLD"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "northqueenslandregister.com.au"
+      ]
+    },
+    {
+      "name": "North West Telegraph",
+      "owner": "seven",
+      "location": "Port Hedland",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/north-west-telegraph"
+      ]
+    },
+    {
+      "name": "NT News",
+      "owner": "newscorp",
+      "location": "Darwin & the Northern Territory",
+      "states": [
+        "NT"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "ntnews.com.au"
+      ]
+    },
+    {
+      "name": "Parkes Champion-Post",
+      "owner": "independent",
+      "location": "Parkes",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "parkeschampionpost.com.au"
+      ]
+    },
+    {
+      "name": "PerthNow",
+      "owner": "seven",
+      "location": "Perth & WA",
+      "states": [
+        "WA"
+      ],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "perthnow.com.au"
+      ]
+    },
+    {
+      "name": "Pilbara News",
+      "owner": "seven",
+      "location": "Karratha & the Pilbara",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au/news/pilbara-news"
+      ]
+    },
+    {
+      "name": "Port Macquarie News",
+      "owner": "acm",
+      "location": "Port Macquarie & the Mid North Coast",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "portnews.com.au"
+      ]
+    },
+    {
+      "name": "Port Stephens Examiner",
+      "owner": "acm",
+      "location": "Port Stephens",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "portstephensexaminer.com.au"
+      ]
+    },
+    {
+      "name": "Queensland Country Life",
+      "owner": "acm",
+      "location": "Rural Queensland",
+      "states": [
+        "QLD"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "queenslandcountrylife.com.au"
+      ]
+    },
+    {
+      "name": "Red Flag",
+      "owner": "socialist-alternative",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "redflag.org.au"
+      ]
+    },
+    {
+      "name": "Redland City Bulletin",
+      "owner": "acm",
+      "location": "Redland City",
+      "states": [
+        "QLD"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "redlandcitybulletin.com.au"
+      ]
+    },
+    {
+      "name": "Region Canberra (RiotACT)",
+      "owner": "independent",
+      "location": "Canberra & region",
+      "states": [
+        "ACT"
+      ],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "region.com.au",
+        "the-riotact.com"
+      ]
+    },
+    {
+      "name": "RenewEconomy",
+      "owner": "independent",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "reneweconomy.com.au"
+      ]
+    },
+    {
+      "name": "SBS News",
+      "owner": "sbs",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "sbs.com.au"
+      ]
+    },
+    {
+      "name": "South Coast Register",
+      "owner": "acm",
+      "location": "Nowra & the Shoalhaven",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "southcoastregister.com.au"
+      ]
+    },
+    {
+      "name": "South Western Times",
+      "owner": "seven",
+      "location": "Bunbury & South West",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "thewest.com.au/news/south-western-times"
+      ]
+    },
+    {
+      "name": "Southern Highland News",
+      "owner": "acm",
+      "location": "Bowral & the Southern Highlands",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "southernhighlandnews.com.au"
+      ]
+    },
+    {
+      "name": "St George & Sutherland Shire Leader",
+      "owner": "acm",
+      "location": "St George & Sutherland Shire",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "theleader.com.au"
+      ]
+    },
+    {
+      "name": "Stock & Land",
+      "owner": "acm",
+      "location": "Rural Victoria",
+      "states": [
+        "VIC"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "stockandland.com.au"
+      ]
+    },
+    {
+      "name": "Stock Journal",
+      "owner": "acm",
+      "location": "Rural South Australia",
+      "states": [
+        "SA"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "stockjournal.com.au"
+      ]
+    },
+    {
+      "name": "Tenterfield Star",
+      "owner": "acm",
+      "location": "Tenterfield",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "tenterfieldstar.com.au"
+      ]
+    },
+    {
+      "name": "The Advertiser",
+      "owner": "newscorp",
+      "location": "Adelaide & South Australia",
+      "states": [
+        "SA"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "adelaidenow.com.au"
+      ]
+    },
+    {
+      "name": "The Advocate (Burnie)",
+      "owner": "acm",
+      "location": "Burnie & north-west Tasmania",
+      "states": [
+        "TAS"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "theadvocate.com.au"
+      ]
+    },
+    {
+      "name": "The Age",
+      "owner": "nine",
+      "location": "Melbourne & Victoria",
+      "states": [
+        "VIC"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "theage.com.au"
+      ]
+    },
+    {
+      "name": "The Area News",
+      "owner": "acm",
+      "location": "Griffith & the MIA",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "areanews.com.au"
+      ]
+    },
+    {
+      "name": "The Armidale Express",
+      "owner": "acm",
+      "location": "Armidale & New England",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "armidaleexpress.com.au",
+        "guyraargus.com.au"
+      ]
+    },
+    {
+      "name": "The Australian",
+      "owner": "newscorp",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "theaustralian.com.au"
+      ]
+    },
+    {
+      "name": "The Border Mail",
+      "owner": "acm",
+      "location": "Albury-Wodonga & north-east Victoria",
+      "states": [
+        "NSW",
+        "VIC"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "bordermail.com.au"
+      ]
+    },
+    {
+      "name": "The Cairns Post",
+      "owner": "newscorp",
+      "location": "Cairns & Far North Queensland",
+      "states": [
+        "QLD"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "cairnspost.com.au"
+      ]
+    },
+    {
+      "name": "The Canberra Times",
+      "owner": "acm",
+      "location": "Canberra & region",
+      "states": [
+        "ACT"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "canberratimes.com.au"
+      ]
+    },
+    {
+      "name": "The Conversation AU",
+      "owner": "conversation",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": true,
+      "match": [
+        "theconversation.com"
+      ]
+    },
+    {
+      "name": "The Courier (Ballarat)",
+      "owner": "acm",
+      "location": "Ballarat & western Victoria",
+      "states": [
+        "VIC"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thecourier.com.au"
+      ]
+    },
+    {
+      "name": "The Courier (Narrabri)",
+      "owner": "acm",
+      "location": "Narrabri",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "nvi.com.au"
+      ]
+    },
+    {
+      "name": "The Courier-Mail",
+      "owner": "newscorp",
+      "location": "Brisbane & Queensland",
+      "states": [
+        "QLD"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "couriermail.com.au"
+      ]
+    },
+    {
+      "name": "The Daily Advertiser (Wagga)",
+      "owner": "acm",
+      "location": "Wagga Wagga & the Riverina",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "dailyadvertiser.com.au"
+      ]
+    },
+    {
+      "name": "The Daily Telegraph",
+      "owner": "newscorp",
+      "location": "Sydney & NSW",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "dailytelegraph.com.au"
+      ]
+    },
+    {
+      "name": "The Examiner",
+      "owner": "acm",
+      "location": "Launceston & northern Tasmania",
+      "states": [
+        "TAS"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "examiner.com.au"
+      ]
+    },
+    {
+      "name": "The Inverell Times",
+      "owner": "acm",
+      "location": "Inverell",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "inverelltimes.com.au"
+      ]
+    },
+    {
+      "name": "The Irrigator",
+      "owner": "acm",
+      "location": "Leeton",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "irrigator.com.au"
+      ]
+    },
+    {
+      "name": "The Katherine Times",
+      "owner": "acm",
+      "location": "Katherine",
+      "states": [
+        "NT"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "katherinetimes.com.au"
+      ]
+    },
+    {
+      "name": "The Land",
+      "owner": "acm",
+      "location": "Rural New South Wales",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": false,
+      "match": [
+        "theland.com.au"
+      ]
+    },
+    {
+      "name": "The Macleay Argus",
+      "owner": "acm",
+      "location": "Kempsey & the Macleay Valley",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "macleayargus.com.au",
+        "nambuccaguardian.com.au",
+        "bellingencourier.com.au"
+      ]
+    },
+    {
+      "name": "The Mandarin",
+      "owner": "independent",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "themandarin.com.au"
+      ]
+    },
+    {
+      "name": "The Mercury",
+      "owner": "newscorp",
+      "location": "Hobart & Tasmania",
+      "states": [
+        "TAS"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "themercury.com.au"
+      ]
+    },
+    {
+      "name": "The North West Star",
+      "owner": "acm",
+      "location": "Mount Isa & north-west Queensland",
+      "states": [
+        "QLD"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "northweststar.com.au"
+      ]
+    },
+    {
+      "name": "The Northern Daily Leader",
+      "owner": "acm",
+      "location": "Tamworth & New England",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "northerndailyleader.com.au",
+        "walchanewsonline.com.au"
+      ]
+    },
+    {
+      "name": "The Queanbeyan Age",
+      "owner": "acm",
+      "location": "Queanbeyan",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "queanbeyanage.com.au"
+      ]
+    },
+    {
+      "name": "The Scone Advocate",
+      "owner": "acm",
+      "location": "Scone",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "sconeadvocate.com.au"
+      ]
+    },
+    {
+      "name": "The Singleton Argus",
+      "owner": "acm",
+      "location": "Singleton",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "singletonargus.com.au"
+      ]
+    },
+    {
+      "name": "The Standard (Warrnambool)",
+      "owner": "acm",
+      "location": "Warrnambool & south-west Victoria",
+      "states": [
+        "VIC"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "standard.net.au"
+      ]
+    },
+    {
+      "name": "The Sydney Morning Herald",
+      "owner": "nine",
+      "location": "Sydney & NSW",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "smh.com.au"
+      ]
+    },
+    {
+      "name": "The Weekly Times",
+      "owner": "newscorp",
+      "location": "Nationwide",
+      "states": [],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "weeklytimesnow.com.au"
+      ]
+    },
+    {
+      "name": "The West Australian",
+      "owner": "seven",
+      "location": "Perth & WA",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "thewest.com.au"
+      ]
+    },
+    {
+      "name": "Townsville Bulletin",
+      "owner": "newscorp",
+      "location": "Townsville & North Queensland",
+      "states": [
+        "QLD"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "townsvillebulletin.com.au"
+      ]
+    },
+    {
+      "name": "WAtoday",
+      "owner": "nine",
+      "location": "Perth & WA",
+      "states": [
+        "WA"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "watoday.com.au"
+      ]
+    },
+    {
+      "name": "Wellington Times",
+      "owner": "acm",
+      "location": "Wellington",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "wellingtontimes.com.au"
+      ]
+    },
+    {
+      "name": "Western Advocate",
+      "owner": "acm",
+      "location": "Bathurst",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "westernadvocate.com.au"
+      ]
+    },
+    {
+      "name": "Wimmera Mallee News (Wimmera Mail-Times & The Horsham Times)",
+      "owner": "independent",
+      "location": "Horsham, the Wimmera & the Mallee",
+      "states": [
+        "VIC"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "wimmeramalleenews.com.au",
+        "mailtimes.com.au",
+        "thehorshamtimes.com.au"
+      ]
+    },
+    {
+      "name": "Yass Tribune",
+      "owner": "acm",
+      "location": "Yass",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": true,
+      "enabled": true,
+      "match": [
+        "yasstribune.com.au"
+      ]
+    },
+    {
+      "name": "Young Witness",
+      "owner": "independent",
+      "location": "Young & the Hilltops",
+      "states": [
+        "NSW"
+      ],
+      "paywalled": false,
+      "enabled": false,
+      "match": [
+        "youngwitness.com.au"
+      ]
+    }
+  ]
+}

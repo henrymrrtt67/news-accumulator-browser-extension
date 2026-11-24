@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <title>Who owns this?</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <picture class="mark">
+      <source srcset="icons/bullpen-logo-light.svg" media="(prefers-color-scheme: dark)" />
+      <img src="icons/bullpen-logo.svg" alt="" />
+    </picture>
+    <span class="brand">Who owns this?</span>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer class="foot">
+    <div class="foot-links">
+      <a data-about-link>About this project</a>
+      <a class="support" data-support-link>♥ Support me</a>
+    </div>
+    <p>Ownership data from the News Accumulator project, <span id="data-date"></span>.</p>
+    <p>Works offline. The sites you visit are never sent anywhere.</p>
+  </footer>
+
+  <template id="tpl-outlet">
+    <section class="outlet">
+      <p class="eyebrow">You're reading</p>
+      <h1 class="outlet-name"></h1>
+      <p class="outlet-meta"></p>
+    </section>
+    <section class="owner">
+      <p class="eyebrow">Owned by</p>
+      <h2 class="owner-name"><span class="dot" aria-hidden="true"></span><span class="owner-title"></span></h2>
+      <p class="owner-kind"></p>
+      <blockquote class="quote" hidden>
+        <p class="quote-text"></p>
+        <footer><a class="quote-source" target="_blank" rel="noopener"></a></footer>
+      </blockquote>
+      <p class="summary"></p>
+      <p class="owner-site" hidden><a target="_blank" rel="noopener"></a></p>
+    </section>
+    <section class="siblings">
+      <h3 class="siblings-title"></h3>
+      <ul class="outlet-list"></ul>
+      <button type="button" class="show-all" hidden></button>
+    </section>
+  </template>
+</body>
+<script type="module" src="popup.js"></script>
+</html>

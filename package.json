@@ -1,0 +1,12 @@
+{
+  "name": "news-accumulator-browser-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser extension showing who owns the Australian news site you're reading. Market test for News Accumulator.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/",
+    "package": "node scripts/build.mjs && node --test test/ && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+  }
+}
