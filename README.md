@@ -50,6 +50,7 @@ add the page title, URL-encoded: `popup.html?url=https://www.smh.com.au/politics
 | `extra-outlets.json` | Outlets beyond the app's sources, badge text per owner, and matching rules. **Edit this to add outlets.** |
 | `manifest.template.json` | Extension manifest; `host_permissions` is filled in by the build |
 | `manifest.firefox.json` | Firefox's differences from the manifest (background script, add-on id, data declaration) |
+| `scripts/publish-chrome.mjs` | Uploads a zip to the Chrome Web Store and submits it for review (run by the Release workflow) |
 | `scripts/firefox.mjs` | Writes the Firefox copy of the extension to `dist/firefox/` (run by the build) |
 | `scripts/build.mjs` | Merges the app's `sources.json` with `extra-outlets.json`, checks it, writes `src/data/outlets.json` and `src/manifest.json` |
 | `scripts/package.mjs` | Zips `src/` (Chrome/Edge) and `dist/firefox/` (Firefox) into `dist/` for the stores; refuses while a TODO is left |
@@ -147,6 +148,67 @@ workflows); the sync run has already built and tested the change.
 
 Review usually takes a few days. Consider **Unlisted** visibility first, then share the link with a few people and
 fix anything they find before going public.
+
+## Releasing new versions (CD)
+
+After the first version is live in a store (the stores' APIs can only update an existing item), new versions are
+published by pushing a version tag. The **Release** workflow (`.github/workflows/release.yml`) then builds from the
+app's current sources, tests, packages, attaches both zips to a GitHub release, and submits each zip to its store.
+Each store publishes the version once its review approves it, keeping the listing's visibility (Unlisted stays
+Unlisted).
+
+```sh
+# 1. Raise "version" in manifest.template.json (e.g. 0.1.0 → 0.1.1), then:
+npm test
+git commit -am "Release 0.1.1"
+git push
+# 2. Tag it. The tag must match the manifest's version, or the workflow stops.
+git tag v0.1.1
+git push origin v0.1.1
+```
+
+Watch it in the repo's **Actions** tab. A store whose secrets aren't set is skipped with a warning. If a store
+rejects the version (a review problem, or a version number it has already seen), fix it, raise the version and tag
+again; tags can't be reused for a different commit.
+
+Changes to the store listing (description, screenshots) aren't part of this: edit them in each store's dashboard.
+
+### Chrome Web Store setup (once)
+
+Uses the Chrome Web Store API v2 with a **service account**: a robot Google account that can only do what you
+grant it, with a key the workflow uses instead of your own login.
+
+1. In the [Google Cloud Console](https://console.cloud.google.com/), create a project (e.g. "bullpen-release"),
+   then **APIs & Services → Library**, find **Chrome Web Store API** and **Enable** it.
+2. **IAM & Admin → Service accounts → Create service account** (e.g. "release"). It needs no roles: skip those
+   steps. Copy its email (`release@<project>.iam.gserviceaccount.com`).
+3. Open the service account → **Keys → Add key → Create new key → JSON**. A `.json` file downloads. Treat it like
+   a password: don't commit it, and delete the download once it's stored as a secret.
+4. In the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole), go to
+   **Account** and add the service account's email. (Only one service account per publisher.)
+5. Note two IDs from the dashboard: the **publisher ID** (Publisher → Settings) and the **extension ID** (the
+   item's 32-character id, on its Package tab).
+6. Add these repository secrets (Settings → Secrets and variables → Actions):
+   - `CHROME_SERVICE_ACCOUNT_KEY`: the whole contents of the JSON key file
+   - `CHROME_PUBLISHER_ID`
+   - `CHROME_EXTENSION_ID`
+
+Your Google account needs 2-step verification on to publish, which the Chrome Web Store requires of all
+developers.
+
+### Firefox Add-ons setup (once)
+
+Uses Mozilla's `web-ext sign`, with an API key from addons.mozilla.org.
+
+1. On addons.mozilla.org, open the [API credentials](https://addons.mozilla.org/developers/addon/api/key/) page
+   (Developer Hub → Tools → Manage API Keys) and **Generate new credentials**.
+2. Add repository secrets: `AMO_API_KEY` (the **JWT issuer**, like `user:12345:67`) and `AMO_API_SECRET` (the
+   **JWT secret**).
+3. If you chose **On your own** (unlisted) when you first submitted, add a repository *variable* (same Settings
+   page, Variables tab) `AMO_CHANNEL` = `unlisted`. Otherwise leave it: the default is `listed`.
+
+The add-on id that ties updates to your listing is `browser_specific_settings.gecko.id` in
+`manifest.firefox.json`: never change it.
 
 ## About page and support link
 
