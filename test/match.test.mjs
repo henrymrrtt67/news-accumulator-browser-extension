@@ -177,3 +177,27 @@ test("Chrome/Edge and Firefox each get a manifest with only their own keys", asy
   assert.deepEqual(firefox.host_permissions, manifest.host_permissions);
   assert.equal(firefox.version, manifest.version);
 });
+
+test("Chrome publishing: the service account JWT is signed and asks for the Web Store scope", async () => {
+  const { generateKeyPairSync, createVerify } = await import("node:crypto");
+  const { serviceAccountJwt, uploadState } = await import("../scripts/publish-chrome.mjs");
+  const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const key = { client_email: "release@example.iam.gserviceaccount.com", private_key: privateKey.export({ type: "pkcs8", format: "pem" }) };
+
+  const jwt = serviceAccountJwt(key, 1_000_000);
+  const [header, claims, signature] = jwt.split(".");
+  assert.deepEqual(JSON.parse(Buffer.from(header, "base64url")), { alg: "RS256", typ: "JWT" });
+  assert.deepEqual(JSON.parse(Buffer.from(claims, "base64url")), {
+    iss: key.client_email,
+    scope: "https://www.googleapis.com/auth/chromewebstore",
+    aud: "https://oauth2.googleapis.com/token",
+    iat: 1_000_000,
+    exp: 1_003_600,
+  });
+  assert.ok(createVerify("RSA-SHA256").update(`${header}.${claims}`).verify(publicKey, signature, "base64url"));
+
+  // The API spells the in-progress state two ways.
+  assert.equal(uploadState({ uploadState: "UPLOAD_IN_PROGRESS" }), "IN_PROGRESS");
+  assert.equal(uploadState({ uploadState: "IN_PROGRESS" }), "IN_PROGRESS");
+  assert.equal(uploadState({ lastAsyncUploadState: "SUCCEEDED" }), "SUCCEEDED");
+});

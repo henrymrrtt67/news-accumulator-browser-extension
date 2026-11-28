@@ -1,0 +1,137 @@
+# Publishes a new version to the Chrome Web Store and Firefox Add-ons when a version tag is pushed.
+#
+#   1. Raise "version" in manifest.template.json (e.g. 0.1.1), commit and push.
+#   2. git tag v0.1.1 && git push origin v0.1.1
+#
+# The tag must match the manifest's version. The workflow builds from the app's current sources, tests, packages,
+# attaches both zips to a GitHub release, then submits each store's zip for review. Each store publishes the new
+# version once its review approves it, with the listing's existing visibility.
+#
+# Store credentials are repository secrets (see README, "Releasing"). A store whose secrets aren't set is skipped
+# with a warning, so one store can be set up before the other.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the GitHub release
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: extension
+
+      - name: Check out the app's sources.json
+        uses: actions/checkout@v5
+        with:
+          repository: henrymrrtt67/news-accumulator
+          token: ${{ secrets.NEWS_ACCUMULATOR_TOKEN }}
+          path: news-accumulator
+          sparse-checkout: src/NewsAccumulator.Web/sources.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check the tag matches the manifest version
+        id: version
+        working-directory: extension
+        run: |
+          version=$(node -p 'require("./manifest.template.json").version')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match manifest.template.json's version ($version). Tag v$version, or change the version first."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build, test and package
+        working-directory: extension
+        run: npm run package
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: extension/dist/*.zip
+          if-no-files-found: error
+
+      - name: Create the GitHub release
+        working-directory: extension
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
+
+  chrome:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Upload to the Chrome Web Store and submit for review
+        env:
+          CHROME_SERVICE_ACCOUNT_KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_KEY }}
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+        run: |
+          if [ -z "$CHROME_SERVICE_ACCOUNT_KEY" ] || [ -z "$CHROME_PUBLISHER_ID" ] || [ -z "$CHROME_EXTENSION_ID" ]; then
+            echo "::warning::Chrome Web Store secrets aren't set, so Chrome was skipped. See README, 'Releasing'."
+            exit 0
+          fi
+          node scripts/publish-chrome.mjs "dist/who-owns-this-${{ needs.package.outputs.version }}.zip"
+
+  firefox:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Submit to Firefox Add-ons
+        env:
+          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+          # "listed" for a public addons.mozilla.org listing, "unlisted" if you chose "On your own".
+          AMO_CHANNEL: ${{ vars.AMO_CHANNEL || 'listed' }}
+        run: |
+          if [ -z "$AMO_API_KEY" ] || [ -z "$AMO_API_SECRET" ]; then
+            echo "::warning::Firefox Add-ons secrets aren't set, so Firefox was skipped. See README, 'Releasing'."
+            exit 0
+          fi
+          mkdir firefox
+          unzip -q "dist/who-owns-this-firefox-${{ needs.package.outputs.version }}.zip" -d firefox
+          # Submits the new version and returns without waiting for Mozilla's review.
+          npx --yes web-ext@8 sign \
+            --source-dir firefox \
+            --artifacts-dir web-ext-artifacts \
+            --channel "$AMO_CHANNEL" \
+            --api-key "$AMO_API_KEY" \
+            --api-secret "$AMO_API_SECRET" \
+            --approval-timeout 0
