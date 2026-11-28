@@ -8,7 +8,7 @@ See who owns the Australian news site you’re reading, what else they own, and 
 **Summary**, for Firefox (max 250 characters; 186 characters):
 See who owns the Australian news site you’re reading, what else that company owns, whether it’s paywalled, and who else is covering the story. Private by design: no account, no tracking.
 
-**Category:** News & Weather (Chrome, Edge), News (Firefox). **Language:** English (Australia).
+**Category:** News & Weather (Chrome, Edge), Feeds, News & Blogging (Firefox). **Language:** English (Australia).
 
 **Description**: paste the text between the lines into all three stores as it is. It's plain text, because Chrome
 and Edge show Markdown symbols literally; the capitals headings and • bullets read well everywhere.
@@ -21,7 +21,7 @@ Bullpen shows the company behind the Australian news site you’re on, right in 
 
 WHAT IT DOES
 
-• A coloured badge shows the owner at a glance: 9 for Nine, NC for News Corp, 7 for Seven, and ACM, ABC, SBS, the Guardian and more.
+• A small coloured badge on the toolbar icon shows the owner at a glance, using the owner’s initials.
 • Click it to see the owner, what kind of organisation it is (public broadcaster, commercial, trust-owned, not-for-profit) and how it describes itself in its own words, next to a plain-English summary.
 • See every other outlet the same company owns, from capital-city papers to country mastheads.
 • Know before you click whether a site is subscriber-only.
@@ -30,7 +30,7 @@ WHAT IT DOES
 
 WHAT IT COVERS
 
-204 outlets across 195 sites from 12 owners: the national and capital-city mastheads, the ABC and SBS, independents such as Crikey and RenewEconomy, and the regional and local papers of Australian Community Media, Star News Group, Times News Group and Seven.
+More than 200 Australian news outlets from 12 owners: national and capital-city papers, public broadcasters, independent news sites, and regional and local papers right across the country.
 
 PRIVATE BY DESIGN
 
