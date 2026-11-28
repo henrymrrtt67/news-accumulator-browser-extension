@@ -112,7 +112,7 @@ The build keeps the data's `generated` date when nothing changed, so a rebuild w
 untouched and no pull request is opened.
 
 ### Setup (once)
-
+ 
 Both repos are private, so the workflows need a token:
 
 1. Create a **fine-grained personal access token** (GitHub → Settings → Developer settings → Fine-grained tokens)
