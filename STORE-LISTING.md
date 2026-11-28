@@ -1,37 +1,52 @@
-# Chrome Web Store listing (draft)
+# Store listing (Chrome Web Store, Edge Add-ons, Firefox Add-ons)
 
 **Name:** Bullpen. Who owns this?
 
-**Summary** (max 132 characters):
-See who owns the Australian news site you're reading, whether it's paywalled, and what else that company owns.
+**Summary**, for Chrome (max 132 characters) and Edge's short description (109 characters):
+See who owns the Australian news site you’re reading, what else they own, and who else is covering the story.
 
-**Category:** News & Weather. **Language:** English (Australia).
+**Summary**, for Firefox (max 250 characters; 186 characters):
+See who owns the Australian news site you’re reading, what else that company owns, whether it’s paywalled, and who else is covering the story. Private by design: no account, no tracking.
 
-**Description:**
+**Category:** News & Weather (Chrome, Edge), Feeds, News & Blogging (Firefox). **Language:** English (Australia).
 
-> Ever wondered who's really behind the news you read?
->
-> "Who owns this?" shows the company behind the Australian news site you're on, right in your toolbar.
->
-> • A coloured badge tells you the owner at a glance: Nine, News Corp, Seven, ACM, the ABC, SBS, the Guardian and more
-> • Click it to see the owner, what kind of organisation it is (public broadcaster, commercial, trust-owned,
->   not-for-profit), and how it describes itself in its own words
-> • See every other outlet the same company owns, from metro papers to country mastheads
-> • Know before you click whether a site is subscriber-only
-> • Reading an article? Search for other coverage of the same story, across all Australian news or one owner's
->   sites at a time, to see who else is reporting it
-> • Covers 204 outlets across 195 sites, including the regional and local papers of ACM, Star News Group, Times News
->   Group and Seven West, and dozens of independents
->
-> Private by design: no account, no tracking, and nothing you browse ever leaves your computer. The extension only
-> runs on the news sites it knows about.
->
-> I am Henry Merritt and I am looking to create a greater news accumulation app for everyday Australians wanting to keep up to date with the news that matters to them. In the
-> future I will be creating an application that will highlight news that is local to the reader, by allowing the app to either read your location and highlighting the local
-> news, or selecting a part of the country and finding their local news. 
->
-> It's free, with no ads or tracking. If you'd like to support the project, there's an optional Ko-fi link in the
-> extension: https://ko-fi.com/henrymerritt50088
+**Description**: paste the text between the lines into all three stores as it is. It's plain text, because Chrome
+and Edge show Markdown symbols literally; the capitals headings and • bullets read well everywhere.
+
+---
+
+Who owns the news you read?
+
+Bullpen shows the company behind the Australian news site you’re on, right in your toolbar, and helps you find who else is covering the story.
+
+WHAT IT DOES
+
+• A small coloured badge on the toolbar icon shows the owner at a glance, using the owner’s initials.
+• Click it to see the owner, what kind of organisation it is (public broadcaster, commercial, trust-owned, not-for-profit) and how it describes itself in its own words, next to a plain-English summary.
+• See every other outlet the same company owns, from capital-city papers to country mastheads.
+• Know before you click whether a site is subscriber-only.
+• Reading an article? Find other coverage of the same story: search all Australian news at once, or one owner’s sites at a time, to compare how different newsrooms report it.
+• Browse and search every owner and outlet, even when you’re not on a news site.
+
+WHAT IT COVERS
+
+More than 200 Australian news outlets from 12 owners: national and capital-city papers, public broadcasters, independent news sites, and regional and local papers right across the country.
+
+PRIVATE BY DESIGN
+
+• No account, no ads, no tracking, no analytics.
+• It only works on the news sites it knows about, and only reads the page’s address and title, never the article itself.
+• Everything happens on your device. The extension sends nothing anywhere: a search for other coverage only runs if you click it, and opens in a new tab.
+
+WHY I BUILT IT
+
+I’m Henry Merritt. I’m building Bullpen, a news app for everyday Australians who want to keep up with the news that matters to them, and know who’s behind it. Next, I’m working on bringing forward the news that’s local to you, either from your location, if you choose to share it, or from any part of the country you pick.
+
+Bullpen is free. If you find it useful, you can support the project through the optional Ko-fi link in the extension: https://ko-fi.com/henrymerritt50088
+
+Ownership details are current as of November 2026. Mastheads change hands, so if you spot an owner that’s out of date, please let me know through the support link on this page.
+
+---
 
 **Screenshots**: five, each with the popup open over a real page. The first is the one most people see.
 
@@ -65,7 +80,8 @@ Keep them clean:
 - Let the popup cover most of the article, so the focus is the extension, not the outlet's content and branding.
 - Optional: one shot in dark mode, which the popup supports.
 
-**Single purpose** (required): Shows who owns the Australian news website in the current tab.
+**Single purpose** (required):
+Shows readers who owns the Australian news website in the current tab. On a news site, the toolbar badge and popup identify the outlet's owner, what kind of organisation it is, the other outlets it owns and whether the site is paywalled. On an article, the popup also offers links to search for the same story on other outlets, so readers can compare how different owners cover it. Everything the extension shows serves this one purpose: understanding who is behind the news being read.
 
 **Permission justification** (required for host permissions):
 The extension needs access to the listed Australian news websites only, so it can read the address of the current
