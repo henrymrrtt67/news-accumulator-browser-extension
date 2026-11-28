@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Bullpen. Who owns this?",
   "short_name": "Bullpen",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See who owns the Australian news site you're reading, whether it's paywalled, and what else that company owns.",
   "icons": {
     "16": "icons/icon-16.png",
